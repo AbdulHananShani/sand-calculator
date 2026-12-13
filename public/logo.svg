@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Sand Calculator logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#134E4A"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2C14E"/>
+      <stop offset="1" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- sand pile -->
+  <path d="M56 420 Q180 300 256 292 Q332 300 456 420 L456 456 Q456 472 440 472 L72 472 Q56 472 56 456 Z" fill="url(#sand)"/>
+  <path d="M120 420 Q220 340 300 336 Q380 344 440 420" fill="none" stroke="#B45309" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+  <!-- calculator -->
+  <rect x="166" y="72" width="180" height="232" rx="28" fill="#FFFFFF"/>
+  <rect x="192" y="100" width="128" height="52" rx="12" fill="#D9EDE8"/>
+  <text x="308" y="140" text-anchor="end" font-family="Arial, sans-serif" font-size="40" font-weight="800" fill="#0F766E">1.35</text>
+  <g fill="#0F766E">
+    <circle cx="214" cy="192" r="17"/><circle cx="256" cy="192" r="17"/><circle cx="298" cy="192" r="17"/>
+    <circle cx="214" cy="240" r="17"/><circle cx="256" cy="240" r="17"/>
+  </g>
+  <circle cx="298" cy="240" r="17" fill="#D97706"/>
+  <!-- falling grains -->
+  <g fill="#FDE68A">
+    <circle cx="120" cy="150" r="10"/><circle cx="392" cy="130" r="12"/>
+    <circle cx="420" cy="210" r="8"/><circle cx="96" cy="238" r="8"/>
+  </g>
+</svg>

@@ -100,7 +100,7 @@ export default async function BlogPostPage({ params }) {
     publisher: {
       '@type': 'Organization',
       name: 'Sand Calculator',
-      logo: { '@type': 'ImageObject', url: 'https://www.sandcalculator.online/logo.png' },
+      logo: { '@type': 'ImageObject', url: 'https://www.sandcalculator.online/logo.svg' },
     },
     mainEntityOfPage: `https://www.sandcalculator.online/blog/${blog.slug}`,
     inLanguage: 'en-US',

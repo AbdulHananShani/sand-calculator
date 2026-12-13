@@ -112,7 +112,7 @@ const organizationSchema = {
   '@type': 'Organization',
   name: 'Sand Calculator',
   url: BASE_URL,
-  logo: `${BASE_URL}/logo.png`,
+  logo: `${BASE_URL}/logo.svg`,
   sameAs: [],
   contactPoint: {
     '@type': 'ContactPoint',
@@ -144,10 +144,10 @@ export default function RootLayout({ children }) {
         />
 
         {/* ── Favicon tags — using brand logo ── */}
-        <link rel="icon" href="/logo.png" type="image/png" />
-        <link rel="icon" href="/logo.png" sizes="32x32" />
-        <link rel="shortcut icon" href="/logo.png" />
-        <link rel="apple-touch-icon" href="/logo.png" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
+        <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/logo.svg" />
 
         {/* ── Theme color for mobile browsers ── */}
         <meta name="theme-color" content="#FAF6EF" />

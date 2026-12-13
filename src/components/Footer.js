@@ -54,7 +54,7 @@ export default function Footer() {
              {/* Logo */}
             <Link href="/" className="flex items-center gap-2 group mb-4">
               <img
-                src="/logo.png"
+                src="/logo.svg"
                 alt="Sand Calculator Logo"
                 className="w-10 h-10 rounded-xl object-cover shadow-lg shadow-primary-900/40"
               />

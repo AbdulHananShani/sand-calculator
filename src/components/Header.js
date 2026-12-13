@@ -61,7 +61,7 @@ export default function Header() {
           >
             {/* Logo image */}
             <img
-              src="/logo.png"
+              src="/logo.svg"
               alt="Sand Calculator Logo"
               className="w-10 h-10 opacity-100 rounded-xl object-cover group-hover:scale-105 transition-transform duration-200 shadow-lg shadow-primary-900/40"
             />

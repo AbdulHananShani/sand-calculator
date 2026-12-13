@@ -34,14 +34,16 @@
 
   /* Reusable secondary button style */
   .btn-secondary {
-    @apply text-gray-100 font-semibold
+    @apply font-semibold
            px-6 py-3 rounded-xl border border-gray-700
            transition-all duration-200 hover:-translate-y-0.5;
-    background-color: #1e293b;
+    background-color: #FFFFFF;
+    color: #134E4A;
   }
 
   .btn-secondary:hover {
-    background-color: #263548;
+    background-color: #EFF8F5;
+    border-color: #0F766E;
   }
 
   /* Card glass morphism effect */
@@ -259,7 +261,8 @@
 
 /* Regular cells */
 .tiptap-editor table td {
-  background-color: #1e293b;
+  background-color: #FFFFFF;
+    color: #134E4A;
   color: #d1d5db;
   font-size: 0.875rem;
   padding: 0.75rem 1rem;
