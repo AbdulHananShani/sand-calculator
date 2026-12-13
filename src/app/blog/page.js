@@ -6,7 +6,7 @@
 // ============================================================
 
 import Link from 'next/link';
-import { getAllBlogs, formatDate } from '@/lib/blogUtils';
+import { getBlogSummaries, formatDate } from '@/lib/blogUtils';
 import { BookOpen, Clock, User, ArrowRight } from 'lucide-react';
 
 // ── Force dynamic rendering — reads from Supabase ────────────
@@ -14,7 +14,8 @@ export const dynamic = 'force-dynamic';
 
 // ── SEO Metadata ─────────────────────────────────────────────
 export const metadata = {
-  title: 'Blog — Sand Calculator Tips, Guides & Construction Advice',
+  title: 'Blog — Sand Tips, Guides & Construction Advice',
+  alternates: { canonical: '/blog' },
   description:
     'Read expert articles on sand calculation, construction tips, landscaping guides, and material estimation for your next project.',
 };
@@ -23,7 +24,7 @@ export const metadata = {
 export default async function BlogPage() {
 
   // Read all blogs from Supabase
-  const blogs = await getAllBlogs();
+  const blogs = await getBlogSummaries();
 
   return (
     <div className="pt-20 pb-16">
@@ -56,10 +57,10 @@ export default async function BlogPage() {
             </div>
             <h2 className="text-white font-bold text-xl mb-2">No Posts Yet</h2>
             <p className="text-gray-500 text-sm mb-6">
-              Blog posts will appear here once published by the admin.
+              New sand guides are on the way. In the meantime, try one of our free calculators.
             </p>
-            <Link href="/admin" className="btn-primary inline-flex">
-              Go to Admin Panel
+            <Link href="/calculators" className="btn-primary inline-flex">
+              Browse Sand Calculators
             </Link>
           </div>
         )}

@@ -29,6 +29,8 @@ const quickLinks = [
   { href: '/blog',         label: 'Blog' },
   { href: '/about',        label: 'About Us' },
   { href: '/privacy',      label: 'Privacy Policy' },
+  { href: '/contact',      label: 'Contact Us' },
+  { href: '/terms',        label: 'Terms & Disclaimer' },
 ];
 
 // ── Footer Component ─────────────────────────────────────────
@@ -60,8 +62,8 @@ export default function Footer() {
 
             {/* Brand description */}
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
-              Free professional sand calculators for construction, landscaping,
-              aquariums, pools, and more. Get accurate results instantly.
+              Free sand calculators for construction, landscaping, aquariums,
+              pools, and more — in cubic yards, US tons, and 50 lb bags.
             </p>
 
             {/* Contact info */}
@@ -69,22 +71,22 @@ export default function Footer() {
 
               {/* Email link */}
               <a
-                href="mailto:contact@sandcalc.com"
+                href="mailto:contact@sandcalculator.online"
                 className="flex items-center gap-2 text-gray-400 hover:text-primary-400 text-sm transition-colors duration-200"
               >
                 <Mail className="w-4 h-4" />
-                <span>contact@sandcalc.com</span>
+                <span>contact@sandcalculator.online</span>
               </a>
 
               {/* Website link */}
               <a
-                href="https://www.sandcalc.com"
+                href="https://www.sandcalculator.online"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-gray-400 hover:text-primary-400 text-sm transition-colors duration-200"
               >
                 <Globe className="w-4 h-4" />
-                <span>www.sandcalc.com</span>
+                <span>www.sandcalculator.online</span>
               </a>
 
             </div>

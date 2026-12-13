@@ -12,6 +12,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import Script from 'next/script';
 
 // ── Google Font setup ────────────────────────────────────────
 const inter = Inter({
@@ -28,11 +29,11 @@ export const metadata = {
   // ── Basic ──────────────────────────────────────────────────
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'Sand Calculator — Free Online Sand Estimator Tools',
+    default: 'Sand Calculator — Cubic Yards, Tons & 50 lb Bags',
     template: '%s | Sand Calculator',
   },
   description:
-    'Free online sand calculators for yards, pavers, aquarium, pool, sandbox, artificial grass, brickwork, circles, cement mixing, and concrete. Get instant accurate results.',
+    'Free sand calculator for cubic yards, US tons, and 50 lb bags. Estimate sand for yards, pavers, pools, sandboxes, aquariums, brickwork, and concrete.',
   keywords: [
     'sand calculator',
     'sand estimator',
@@ -51,10 +52,6 @@ export const metadata = {
     'sand volume calculator',
   ],
 
-  // ── Canonical ──────────────────────────────────────────────
-  alternates: {
-    canonical: 'https://www.sandcalculator.online',
-  },
 
   // ── Authors ────────────────────────────────────────────────
   authors: [{ name: 'Sand Calculator', url: BASE_URL }],
@@ -67,26 +64,17 @@ export const metadata = {
     locale: 'en_US',
     url: BASE_URL,
     siteName: 'Sand Calculator',
-    title: 'Sand Calculator — Free Online Sand Estimator Tools',
+    title: 'Sand Calculator — Cubic Yards, Tons & 50 lb Bags',
     description:
-      'Calculate exactly how much sand you need for any project. Free tools for yards, pavers, pools, aquariums, sandboxes and more.',
-    images: [
-      {
-        url: `${BASE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: 'Sand Calculator — Free Online Sand Estimator Tools',
-      },
-    ],
+      'Calculate how much sand you need in cubic yards, US tons, and 50 lb bags for yards, pavers, pools, aquariums, sandboxes and more.',
   },
 
   // ── Twitter ────────────────────────────────────────────────
   twitter: {
     card: 'summary_large_image',
-    title: 'Sand Calculator — Free Online Sand Estimator Tools',
+    title: 'Sand Calculator — Cubic Yards, Tons & 50 lb Bags',
     description:
-      'Calculate exactly how much sand you need for any project.',
-    images: [`${BASE_URL}/og-image.png`],
+      'Calculate how much sand you need in cubic yards, US tons, and 50 lb bags.',
   },
 
   // ── Robots ─────────────────────────────────────────────────
@@ -116,14 +104,6 @@ const websiteSchema = {
   url: BASE_URL,
   description:
     'Free online sand calculators for construction, landscaping, aquariums, pools, and more.',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `${BASE_URL}/calculators/{search_term_string}`,
-    },
-    'query-input': 'required name=search_term_string',
-  },
 };
 
 // ── Organization JSON-LD Schema ──────────────────────────────
@@ -142,6 +122,9 @@ const organizationSchema = {
 };
 
 // ── Root Layout Component ────────────────────────────────────
+const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const ADSENSE_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
@@ -188,6 +171,23 @@ export default function RootLayout({ children }) {
 
         {/* ── Vercel Analytics ── */}
         <Analytics />
+
+        {GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+          </>
+        )}
+        {ADSENSE_ID && (
+          <Script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_ID}`}
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
+        )}
 
         {/* ── Vercel Speed Insights ── */}
         <SpeedInsights />

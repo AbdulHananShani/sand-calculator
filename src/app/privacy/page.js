@@ -12,13 +12,14 @@ import { Shield, ArrowLeft } from 'lucide-react';
 
 // ── SEO Metadata ─────────────────────────────────────────────
 export const metadata = {
-  title: 'Privacy Policy — Sand Calculator',
+  title: 'Privacy Policy',
+  alternates: { canonical: '/privacy' },
   description:
     'Read the Sand Calculator privacy policy. Learn how we collect, use, and protect your data when you use our free sand estimation tools.',
 };
 
 // ── Last updated date ────────────────────────────────────────
-const LAST_UPDATED = 'January 1, 2025';
+const LAST_UPDATED = 'December 13, 2026';
 
 // ── Privacy sections data ────────────────────────────────────
 const sections = [
@@ -176,8 +177,8 @@ any changes to this Privacy Policy constitutes your acceptance of the updated po
 or our data practices, please contact us at:
 
 Sand Calculator
-Email: privacy@sandcalc.com
-Website: www.sandcalc.com
+Email: contact@sandcalculator.online
+Website: www.sandcalculator.online
 
 We will do our best to respond to your inquiry within 30 business days. If you are
 located in the European Economic Area and believe we have not adequately addressed

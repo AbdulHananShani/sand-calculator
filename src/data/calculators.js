@@ -13,14 +13,14 @@ export const calculators = [
     slug: 'sand-calculator-for-yards',
     name: 'Sand Calculator for Yards',
     icon: 'Layers',
-    intro: 'Calculate exact cubic yards of sand needed for any landscaping or construction project.',
+    intro: 'Calculate cubic yards of sand needed for any landscaping or construction project.',
     description: `Accurately estimating sand quantity in cubic yards is essential for landscaping,
     grading, and construction projects. Our sand calculator for yards uses the standard volume
-    formula — length multiplied by width multiplied by depth — to compute the exact amount of
+    formula — length multiplied by width multiplied by depth — to estimate the amount of
     sand required. Whether you are working on a yard leveling project, a garden bed, or a
     construction site, knowing the precise cubic yards of sand prevents over-ordering and reduces
-    material waste. Sand density typically ranges from 1.4 to 1.7 tonnes per cubic meter depending
-    on moisture content and grain size. Use this sand yardage calculator to plan your bulk sand
+    material waste. Typical dry sand weighs about 100 lb per cubic foot (about 1.35 US tons per cubic yard), varying with
+    moisture content and grain size. Use this sand yardage calculator to plan your bulk sand
     purchase with confidence and avoid costly project delays.`,
     inputs: [
       { id: 'length', label: 'Length', placeholder: 'e.g. 20 (feet) — the longest side of your area', unit: 'ft' },
@@ -37,12 +37,12 @@ export const calculators = [
     intro: 'Find the precise amount of bedding sand required under pavers for a stable, level surface.',
     description: `Installing pavers correctly requires a precise layer of bedding sand — typically
     1 inch deep — beneath each paver to ensure a level, stable, and long-lasting surface. Our
-    sand calculator for pavers computes the exact volume and weight of coarse sand needed based
+    sand calculator for pavers estimates the volume and weight of coarse sand needed based
     on the total paver area and desired sand bed depth. Proper sand bedding prevents paver
     shifting, cracking, and uneven settling over time. Whether you are laying a patio, driveway,
     pathway, or pool deck with concrete or natural stone pavers, this calculator ensures you
     purchase the correct amount of bedding sand. Input your project dimensions and get instant
-    results in cubic feet, cubic yards, and tonnes.`,
+    results in cubic feet, cubic yards, US tons, and 50 lb bags.`,
     inputs: [
       { id: 'area',  label: 'Paver Area',       placeholder: 'e.g. 200 (sq ft) — total area to be paved', unit: 'ft²' },
       { id: 'depth', label: 'Sand Bed Depth',   placeholder: 'e.g. 1 (inch) — typically 1 inch for pavers', unit: 'in' },
@@ -57,7 +57,7 @@ export const calculators = [
     intro: 'Calculate the pounds of aquarium sand needed for a perfect substrate depth in your fish tank.',
     description: `Choosing the right amount of aquarium sand substrate is critical for the health
     of your fish, plants, and beneficial bacteria colonies. Our aquarium sand calculator helps
-    you determine the exact pounds of sand needed based on your tank dimensions and desired
+    you estimate the pounds of sand needed based on your tank dimensions and desired
     substrate depth. A substrate depth of 1 to 2 inches suits most freshwater community tanks,
     while planted tanks and saltwater reef tanks often require 3 to 4 inches for proper root
     growth and biological filtration. Fine-grain sand is preferred for bottom-dwelling fish like
@@ -96,9 +96,9 @@ export const calculators = [
     slug: 'sand-calculator-for-sandbox',
     name: 'Sand Calculator for Sandbox',
     icon: 'Castle',
-    intro: 'Find out exactly how many bags of play sand you need to fill your sandbox perfectly.',
+    intro: 'Find out how many bags of play sand you need to fill your sandbox perfectly.',
     description: `Filling a sandbox with the right amount of play sand ensures a safe, fun, and
-    comfortable play experience for children. Our sandbox sand calculator determines the exact
+    comfortable play experience for children. Our sandbox sand calculator estimates the
     volume and number of 50-pound bags of play sand required based on your sandbox dimensions
     and desired fill depth. Most experts recommend filling a sandbox to about one-third to
     one-half of its total depth for safe and enjoyable play. Washed, fine-grain play sand is
@@ -117,18 +117,18 @@ export const calculators = [
     slug: 'sand-calculator-for-artificial-grass',
     name: 'Sand Calculator for Artificial Grass',
     icon: 'TreePine',
-    intro: 'Calculate kilograms of silica sand infill needed to stabilize and weigh down artificial turf.',
+    intro: 'Calculate pounds of silica sand infill needed to stabilize and weigh down artificial turf.',
     description: `Silica sand infill is an essential component of a professional artificial grass
     installation. It weighs down the turf, keeps the fibers upright, provides stability underfoot,
-    and improves drainage performance. Our artificial grass sand calculator estimates the exact
-    kilograms of silica sand infill required based on your lawn area and the recommended infill
-    rate. Most artificial turf manufacturers recommend 4 to 7 kilograms of sand per square meter
-    of artificial grass. Rounded, washed silica sand with a grain size of 0.3 to 0.8mm is the
+    and improves drainage performance. Our artificial grass sand calculator estimates the
+    pounds of silica sand infill required based on your lawn area and the recommended infill
+    rate. Many artificial turf manufacturers recommend about 1 lb of sand per square foot
+    of artificial grass; always follow your turf product's specification. Rounded, washed silica sand with a grain size of 0.3 to 0.8mm is the
     industry standard for artificial turf infill. Use this calculator before purchasing infill
     sand to ensure your synthetic lawn looks natural, performs well, and lasts for years.`,
     inputs: [
-      { id: 'area', label: 'Turf Area',    placeholder: 'e.g. 50 (sq meters) — total artificial grass area', unit: 'm²' },
-      { id: 'rate', label: 'Infill Rate',  placeholder: 'e.g. 5 (kg/m²) — manufacturer recommended rate (4-7 kg/m²)', unit: 'kg/m²' },
+      { id: 'area', label: 'Turf Area',    placeholder: 'e.g. 500 (sq ft) — total artificial grass area', unit: 'ft²' },
+      { id: 'rate', label: 'Infill Rate',  placeholder: 'e.g. 1 (lb/sq ft) — manufacturer recommended rate', unit: 'lb/ft²' },
     ],
   },
 
@@ -137,18 +137,18 @@ export const calculators = [
     slug: 'sand-calculator-for-brickwork',
     name: 'Sand Calculator for Brickwork',
     icon: 'BrickWall',
-    intro: 'Estimate the tonnes of sharp sand required for mortar in brick laying projects.',
+    intro: 'Estimate the US tons of sharp sand required for mortar in brick laying projects.',
     description: `Calculating the correct amount of sand for brickwork mortar is essential to
-    avoid multiple trips to the builder merchant and keep your bricklaying project on schedule.
+    avoid multiple trips to the supplier and keep your bricklaying project on schedule.
     Our brickwork sand calculator estimates the volume of sharp sand needed based on the number
     of bricks and the standard mortar mix ratio. A standard mortar mix for brickwork uses a
-    1:4 ratio of cement to sharp sand by volume. On average, approximately 1 tonne of sand is
-    required per 1,000 bricks laid using a 10mm mortar joint. Whether you are building a
+    1:4 ratio of cement to sharp sand by volume. On average, approximately 1 metric tonne (about 2,200 lb) of sand is
+    required per 1,000 bricks laid using a 3/8 inch mortar joint. Whether you are building a
     garden wall, house extension, or retaining wall, use this brick mortar sand calculator to
     accurately plan your material quantities and reduce waste on site.`,
     inputs: [
       { id: 'bricks', label: 'Number of Bricks',          placeholder: 'e.g. 500 — total bricks to be laid', unit: 'bricks' },
-      { id: 'joint',  label: 'Mortar Joint Thickness',    placeholder: 'e.g. 10 (mm) — standard joint is 10mm', unit: 'mm' },
+      { id: 'joint',  label: 'Mortar Joint Thickness',    placeholder: 'e.g. 10 (mm) — standard 3/8 in joint is about 10mm', unit: 'mm' },
     ],
   },
 
@@ -165,7 +165,7 @@ export const calculators = [
     circular project area. Accurately calculating sand for circular areas prevents under-ordering
     which causes project delays or over-ordering which wastes money. Enter the diameter or
     radius of your circular area and the required sand depth to instantly get results in cubic
-    feet, cubic yards, and weight in tonnes and pounds.`,
+    feet, cubic yards, and weight in US tons and pounds.`,
     inputs: [
       { id: 'diameter', label: 'Circle Diameter', placeholder: 'e.g. 10 (feet) — measure across the widest point', unit: 'ft' },
       { id: 'depth',    label: 'Sand Depth',      placeholder: 'e.g. 3 (inches) — how deep the sand layer should be', unit: 'in' },
@@ -180,7 +180,7 @@ export const calculators = [
     intro: 'Calculate sand and cement quantities for mortar or render based on your chosen mix ratio.',
     description: `Getting the sand-to-cement ratio right is fundamental to producing strong,
     durable mortar for plastering, rendering, or general masonry work. Our sand and cement
-    calculator computes the exact quantities of both sharp sand and cement needed based on
+    calculator estimates the quantities of both sharp sand and cement needed based on
     your total mortar volume requirement and chosen mix ratio. Common mortar mix ratios include
     3:1 (strong structural mortar), 4:1 (general purpose brickwork mortar), and 5:1 (pointing
     and rendering). Using the correct sand-cement ratio ensures proper workability, adhesion,
@@ -188,7 +188,7 @@ export const calculators = [
     bricklayers, and DIY builders who want accurate material quantities before starting any
     cement and sand mixing project.`,
     inputs: [
-      { id: 'volume', label: 'Total Mortar Volume', placeholder: 'e.g. 0.5 (cubic meters) — total mortar needed', unit: 'm³' },
+      { id: 'volume', label: 'Total Mortar Volume', placeholder: 'e.g. 10 (cubic feet) — total mortar needed', unit: 'ft³' },
       { id: 'ratio',  label: 'Sand:Cement Ratio',   placeholder: 'e.g. 4 — enter the sand part only (e.g. 4 for 4:1 mix)', unit: ':1' },
     ],
   },
@@ -201,13 +201,13 @@ export const calculators = [
     intro: 'Compute the fine aggregate sand quantity needed for concrete mixing by volume or weight.',
     description: `Sand, or fine aggregate, is a critical component of concrete mix that fills
     the voids between coarse aggregate particles and improves workability and density. Our
-    concrete sand calculator determines the exact amount of fine aggregate sand required based
+    concrete sand calculator estimates the amount of fine aggregate sand required based
     on your concrete volume and mix design. A standard C20 concrete mix uses a 1:2:4 ratio
     of cement, sand, and gravel, while a stronger C25 mix uses 1:1.5:3. The correct proportion
     of sand in concrete prevents cracking, improves strength, and ensures a smooth finish.
     Whether you are mixing concrete for a foundation, driveway, slab, or column, use this
     sand for concrete calculator to accurately estimate your fine aggregate requirements
-    before placing your order at the builder merchant.`,
+    before ordering.`,
     inputs: [
       { id: 'length',    label: 'Slab Length',     placeholder: 'e.g. 10 (feet) — length of the concrete area', unit: 'ft' },
       { id: 'width',     label: 'Slab Width',      placeholder: 'e.g. 8 (feet) — width of the concrete area', unit: 'ft' },

@@ -8,17 +8,33 @@
 import HeroSection from '@/components/HeroSection';
 import CalculatorGrid from '@/components/CalculatorGrid';
 import Link from 'next/link';
-import { getAllBlogs, formatDate } from '@/lib/blogUtils';
+import { getBlogSummaries, formatDate } from '@/lib/blogUtils';
+import FaqSection from '@/components/FaqSection';
 import { ArrowRight, BookOpen } from 'lucide-react';
 
 // ── Force dynamic — reads from Supabase ──────────────────────
 export const dynamic = 'force-dynamic';
 
+export const metadata = {
+  title: { absolute: 'Sand Calculator — Cubic Yards, Tons & 50 lb Bags' },
+  description:
+    'Free sand calculator: enter length, width, and depth to get cubic yards, US tons, and 50 lb bags, with waste allowance and optional cost estimate.',
+  alternates: { canonical: '/' },
+};
+
+const homeFaqs = [
+  { question: 'How much sand do I need?', answer: 'Multiply length by width to get square feet, multiply by depth in feet (inches divided by 12) to get cubic feet, then divide by 27 for cubic yards. Add 5–10% for waste and compaction on most jobs.' },
+  { question: 'How many 50 lb bags of sand are in a cubic yard?', answer: 'A cubic yard of typical dry sand weighs about 2,700 lb, so it equals roughly 54 bags of 50 lb. Bagged sand is convenient for small jobs, but bulk delivery is usually far cheaper at a cubic yard or more.' },
+  { question: 'How much does a cubic yard of sand weigh?', answer: 'About 1.35 US tons (2,700 lb) for typical dry sand at 100 lb per cubic foot. Wet or denser sand can weigh noticeably more, which is why this calculator lets you choose the sand type.' },
+  { question: 'Should I order sand by the ton or by the cubic yard?', answer: 'Order by volume (cubic yards) when you can, because wet sand weighs more without covering more area. If your supplier sells by the ton, use the ton estimate here and confirm their pounds-per-yard figure.' },
+  { question: 'How deep should bedding sand be under pavers?', answer: 'About 1 inch of screeded bedding sand over a compacted gravel base is standard for most paver patios and walkways. Use the paver calculator below for a project-specific estimate.' },
+];
+
 // ── Home Page Component ──────────────────────────────────────
 export default async function HomePage() {
 
   // ── Await getAllBlogs — now async with Supabase ──────────
-  const allBlogs    = await getAllBlogs();
+  const allBlogs    = await getBlogSummaries();
   const latestBlogs = allBlogs.slice(0, 3);
 
   return (
@@ -29,7 +45,7 @@ export default async function HomePage() {
       {/* ── Section 2: Calculator Grid ───────────────────── */}
       <CalculatorGrid
         title="All Sand Calculators"
-        subtitle="Choose from 10 professional sand calculators built with real-life engineering formulas. Get instant, accurate results for any project."
+        subtitle="Specialist calculators for pavers, aquariums, pools, sandboxes, artificial grass, brickwork, circles, cement, and concrete."
       />
 
       {/* ── Section 3: Blog Preview ──────────────────────── */}
@@ -103,6 +119,27 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* ── Formula, worked example, FAQ ─────────────────── */}
+      <section className="py-16 md:py-20">
+        <div className="section-wrapper max-w-4xl">
+          <h2 className="text-3xl font-black text-white mb-4">How the sand calculator works</h2>
+          <p className="text-gray-400 leading-relaxed mb-4">
+            Volume in cubic feet = length (ft) × width (ft) × depth (in) ÷ 12. Cubic yards = cubic feet ÷ 27.
+            Weight = cubic feet × sand density (about 100 lb/ft³ for typical dry sand), and US tons = pounds ÷ 2,000.
+            We then add your waste allowance so a little compaction or uneven ground does not leave you short.
+          </p>
+          <div className="card-glass p-6 mb-4">
+            <h3 className="text-white font-bold mb-2">Worked example</h3>
+            <p className="text-gray-400 leading-relaxed">
+              A 10 ft × 10 ft area covered 2 inches deep needs 100 × (2 ÷ 12) = 16.7 cubic feet, which is 0.62 cubic yards.
+              With a 10% waste allowance that becomes about 0.68 cubic yards, roughly 0.92 US tons, or 37 bags of 50 lb.
+              Try it in the calculator above — those are the starting values.
+            </p>
+          </div>
+          <FaqSection faqs={homeFaqs} postTitle="Sand Calculator" />
+        </div>
+      </section>
+
       {/* ── Section 4: Stats Banner ──────────────────────── */}
       <section className="py-16 border-t border-gray-800/50">
         <div className="section-wrapper">
@@ -112,12 +149,12 @@ export default async function HomePage() {
               <span className="text-gray-400 text-sm">Sand Calculators</span>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="text-4xl font-black text-gradient">100%</span>
-              <span className="text-gray-400 text-sm">Free to Use</span>
+              <span className="text-4xl font-black text-gradient">Free</span>
+              <span className="text-gray-400 text-sm">No sign-up needed</span>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="text-4xl font-black text-gradient">Real</span>
-              <span className="text-gray-400 text-sm">Engineering Formulas</span>
+              <span className="text-4xl font-black text-gradient">US</span>
+              <span className="text-gray-400 text-sm">Yards, tons &amp; bags</span>
             </div>
             <div className="flex flex-col gap-2">
               <span className="text-4xl font-black text-gradient">Fast</span>

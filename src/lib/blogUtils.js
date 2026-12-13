@@ -7,6 +7,8 @@
 // ============================================================
 
 import { supabase, supabaseAdmin } from './supabase';
+import { sanitizeHtml } from './sanitizeHtml';
+import { getFilePosts, getFilePostBySlug, mergePosts } from './filePosts';
 
 // ── Generate URL-friendly slug from title ────────────────────
 export function generateSlug(title) {
@@ -34,7 +36,22 @@ export function calculateReadTime(content) {
 }
 
 // ── READ: Get all blogs — sorted newest first ────────────────
+export async function getBlogSummaries() {
+  const filePosts = getFilePosts();
+  if (!supabase) return filePosts;
+  const { data, error } = await supabase
+    .from('blogs')
+    .select('id, title, slug, excerpt, author, category, read_time, created_at')
+    .order('created_at', { ascending: false });
+  if (error) {
+    console.error('Error fetching blog summaries:', error);
+    return filePosts;
+  }
+  return mergePosts(filePosts, data || []);
+}
+
 export async function getAllBlogs() {
+  if (!supabase) return [];
   const { data, error } = await supabase
     .from('blogs')
     .select('*')
@@ -49,6 +66,9 @@ export async function getAllBlogs() {
 
 // ── READ: Get single blog by slug ────────────────────────────
 export async function getBlogBySlug(slug) {
+  const filePost = getFilePostBySlug(slug);
+  if (filePost) return filePost;
+  if (!supabase) return null;
   const { data, error } = await supabase
     .from('blogs')
     .select('*')
@@ -71,7 +91,7 @@ export async function saveBlog(blogData) {
         title:     blogData.title,
         slug,
         excerpt:   blogData.excerpt,
-        content:   blogData.content,
+        content:   sanitizeHtml(blogData.content),
         author:    blogData.author   || 'Admin',
         category:  blogData.category || 'General',
         read_time: readTime,

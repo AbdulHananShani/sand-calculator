@@ -6,7 +6,7 @@
 // ============================================================
 
 import { calculators } from '@/data/calculators';
-import { getAllBlogs } from '@/lib/blogUtils';
+import { getBlogSummaries } from '@/lib/blogUtils';
 
 export async function GET() {
   const baseUrl = 'https://www.sandcalculator.online';
@@ -19,6 +19,8 @@ export async function GET() {
     { url: '/blog',        priority: '0.8', changefreq: 'daily'   },
     { url: '/about',       priority: '0.7', changefreq: 'monthly' },
     { url: '/privacy',     priority: '0.5', changefreq: 'monthly' },
+    { url: '/contact',     priority: '0.5', changefreq: 'monthly' },
+    { url: '/terms',       priority: '0.4', changefreq: 'monthly' },
   ];
 
   // ── Calculator pages ──────────────────────────────────────
@@ -29,12 +31,13 @@ export async function GET() {
   }));
 
   // ── Blog pages — await async Supabase call ────────────────
-  const blogs     = await getAllBlogs();
+  const blogs     = await getBlogSummaries();
   const blogPages = Array.isArray(blogs)
     ? blogs.map((blog) => ({
         url:        `/blog/${blog.slug}`,
         priority:   '0.7',
         changefreq: 'monthly',
+        lastmod:    (blog.updated_at || blog.created_at || today).slice(0, 10),
       }))
     : [];
 
@@ -48,7 +51,7 @@ ${allPages
     .map(
       (page) => `  <url>
     <loc>${baseUrl}${page.url}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${page.lastmod || today}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`

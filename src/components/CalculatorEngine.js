@@ -25,13 +25,13 @@ const formulas = {
     const cubicFeet  = l * w * d;
     const cubicYards = cubicFeet / 27;
     const pounds     = cubicFeet * density;
-    const tonnes     = pounds / 2204.62;
+    const tons       = pounds / 2000;
     const bags50     = Math.ceil(pounds / 50);
     return [
       { label: 'Volume',              value: cubicFeet.toFixed(2),  unit: 'Cubic Feet' },
       { label: 'Volume',              value: cubicYards.toFixed(2), unit: 'Cubic Yards' },
       { label: 'Weight',              value: pounds.toFixed(0),     unit: 'Pounds' },
-      { label: 'Weight',              value: tonnes.toFixed(2),     unit: 'Tonnes' },
+      { label: 'Weight',              value: tons.toFixed(2),       unit: 'US Tons' },
       { label: 'Bags Needed (50 lb)', value: bags50,                unit: 'Bags' },
     ];
   },
@@ -43,13 +43,13 @@ const formulas = {
     const cubicFeet  = a * d;
     const cubicYards = cubicFeet / 27;
     const pounds     = cubicFeet * density;
-    const tonnes     = pounds / 2204.62;
+    const tons       = pounds / 2000;
     const bags50     = Math.ceil(pounds / 50);
     return [
       { label: 'Volume',              value: cubicFeet.toFixed(2),  unit: 'Cubic Feet' },
       { label: 'Volume',              value: cubicYards.toFixed(2), unit: 'Cubic Yards' },
       { label: 'Weight',              value: pounds.toFixed(0),     unit: 'Pounds' },
-      { label: 'Weight',              value: tonnes.toFixed(2),     unit: 'Tonnes' },
+      { label: 'Weight',              value: tons.toFixed(2),       unit: 'US Tons' },
       { label: 'Bags Needed (50 lb)', value: bags50,                unit: 'Bags' },
     ];
   },
@@ -80,12 +80,12 @@ const formulas = {
     const cubicFeet  = l * w * d;
     const cubicYards = cubicFeet / 27;
     const pounds     = cubicFeet * density;
-    const tonnes     = pounds / 2204.62;
+    const tons       = pounds / 2000;
     return [
       { label: 'Volume', value: cubicFeet.toFixed(2),  unit: 'Cubic Feet' },
       { label: 'Volume', value: cubicYards.toFixed(2), unit: 'Cubic Yards' },
       { label: 'Weight', value: pounds.toFixed(0),     unit: 'Pounds' },
-      { label: 'Weight', value: tonnes.toFixed(2),     unit: 'Tonnes' },
+      { label: 'Weight', value: tons.toFixed(2),       unit: 'US Tons' },
     ];
   },
 
@@ -106,19 +106,17 @@ const formulas = {
     ];
   },
 
-  'sand-calculator-for-artificial-grass': (inputs, density) => {
-    const a = parseFloat(inputs.area);
-    const r = parseFloat(inputs.rate);
+  'sand-calculator-for-artificial-grass': (inputs) => {
+    const a = parseFloat(inputs.area);   // sq ft
+    const r = parseFloat(inputs.rate);   // lb per sq ft
     if (isNaN(a) || isNaN(r)) return null;
-    const kg      = a * r;
-    const tonnes  = kg / 1000;
-    const bags25  = Math.ceil(kg / 25);
-    const pounds  = kg * 2.20462;
+    const pounds = a * r;
+    const tons   = pounds / 2000;
+    const bags50 = Math.ceil(pounds / 50);
     return [
-      { label: 'Total Sand Required', value: kg.toFixed(1),     unit: 'Kilograms' },
       { label: 'Total Sand Required', value: pounds.toFixed(0), unit: 'Pounds' },
-      { label: 'Total Sand Required', value: tonnes.toFixed(3), unit: 'Tonnes' },
-      { label: 'Bags Needed (25 kg)', value: bags25,            unit: 'Bags' },
+      { label: 'Total Sand Required', value: tons.toFixed(3),   unit: 'US Tons' },
+      { label: 'Bags Needed (50 lb)', value: bags50,            unit: 'Bags' },
     ];
   },
 
@@ -132,12 +130,12 @@ const formulas = {
     // Adjust for density — sharper/denser sand needs slightly less volume
     const densityFactor  = density / 100;
     const adjustedKg     = kg * densityFactor;
-    const cementBags     = Math.ceil(adjustedTonnes / 4);
+    const cementBags     = Math.ceil((adjustedKg * 2.20462 / 4) / 94); // ~1:4 cement:sand by weight, 94 lb bags
     return [
-      { label: 'Sharp Sand Required',  value: (adjustedKg / 1000).toFixed(3), unit: 'Tonnes' },
-      { label: 'Sharp Sand Required',  value: adjustedKg.toFixed(1),          unit: 'Kilograms' },
-      { label: 'Cement Bags (25 kg)',  value: cementBags,                     unit: 'Bags' },
-      { label: 'Mortar Volume (est.)', value: (adjustedTonnes * 0.67).toFixed(3), unit: 'm³' },
+      { label: 'Sharp Sand Required',  value: ((adjustedKg * 2.20462) / 2000).toFixed(3), unit: 'US Tons' },
+      { label: 'Sharp Sand Required',  value: Math.round(adjustedKg * 2.20462).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Cement Bags (94 lb)',  value: cementBags,                     unit: 'Bags' },
+      { label: 'Mortar Volume (est.)', value: (adjustedTonnes * 0.67 * 35.3147).toFixed(2), unit: 'ft³' },
     ];
   },
 
@@ -161,21 +159,20 @@ const formulas = {
   },
 
   'sand-calculator-for-mixing-with-cement': (inputs, density) => {
-    const vol   = parseFloat(inputs.volume);
-    const ratio = parseFloat(inputs.ratio);
+    const vol   = parseFloat(inputs.volume); // cubic feet of mortar
+    const ratio = parseFloat(inputs.ratio);  // sand parts per 1 part cement
     if (isNaN(vol) || isNaN(ratio)) return null;
     const totalParts = ratio + 1;
     const sandVol    = (vol * ratio) / totalParts;
     const cementVol  = vol / totalParts;
-    // Use actual density for weight calculation
-    const sandKg     = sandVol * (density * 16.0185); // convert lb/ft³ to kg/m³
-    const cementKg   = cementVol * 1500;
-    const bags25     = Math.ceil(cementKg / 25);
+    const sandLb     = sandVol * density;
+    const cementLb   = cementVol * 94; // 1 ft³ cement ≈ one 94 lb bag
+    const bags94     = Math.ceil(cementLb / 94);
     return [
-      { label: 'Sand Volume',         value: sandVol.toFixed(3),   unit: 'm³' },
-      { label: 'Sand Weight',         value: sandKg.toFixed(1),    unit: 'kg' },
-      { label: 'Cement Volume',       value: cementVol.toFixed(3), unit: 'm³' },
-      { label: 'Cement Bags (25 kg)', value: bags25,               unit: 'Bags' },
+      { label: 'Sand Volume',         value: sandVol.toFixed(2),   unit: 'ft³' },
+      { label: 'Sand Weight',         value: Math.round(sandLb).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Cement Volume',       value: cementVol.toFixed(2), unit: 'ft³' },
+      { label: 'Cement Bags (94 lb)', value: bags94,               unit: 'Bags' },
     ];
   },
 

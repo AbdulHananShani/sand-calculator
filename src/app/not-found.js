@@ -11,7 +11,7 @@ import { Home, Calculator, ArrowRight } from 'lucide-react';
 
 // ── SEO Metadata ─────────────────────────────────────────────
 export const metadata = {
-  title: '404 — Page Not Found | Sand Calculator',
+  title: '404 — Page Not Found',
   description: 'The page you are looking for does not exist. Browse our free sand calculators instead.',
   robots: { index: false, follow: true },
 };

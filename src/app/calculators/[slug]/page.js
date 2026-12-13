@@ -28,18 +28,18 @@ export async function generateMetadata({ params }) {
   const url = `${BASE_URL}/calculators/${calculator.slug}`;
 
   return {
-    title: `${calculator.name} -- Free Online Tool`,
+    title: { absolute: `${calculator.name} — Free Online Tool` },
     description: calculator.description.replace(/\s+/g, ' ').trim().slice(0, 160),
     alternates: { canonical: url },
     openGraph: {
-      title: `${calculator.name} -- Free Online Sand Calculator`,
+      title: `${calculator.name} — Free Online Tool`,
       description: calculator.intro,
       url,
       type: 'website',
     },
     twitter: {
       card: 'summary',
-      title: `${calculator.name} -- Free Online Sand Calculator`,
+      title: `${calculator.name} — Free Online Tool`,
       description: calculator.intro,
     },
   };
@@ -66,15 +66,21 @@ export default async function CalculatorPage({ params }) {
       price: '0',
       priceCurrency: 'USD',
     },
-    breadcrumb: {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home',        item: BASE_URL },
-        { '@type': 'ListItem', position: 2, name: 'Calculators', item: `${BASE_URL}/calculators` },
-        { '@type': 'ListItem', position: 3, name: calculator.name, item: `${BASE_URL}/calculators/${calculator.slug}` },
-      ],
-    },
+    isAccessibleForFree: true,
+    inLanguage: 'en-US',
   };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Calculators', item: `${BASE_URL}/calculators` },
+      { '@type': 'ListItem', position: 3, name: calculator.name, item: `${BASE_URL}/calculators/${calculator.slug}` },
+    ],
+  };
+
+  const related = calculators.filter((c) => c.slug !== calculator.slug).slice(0, 3);
 
   return (
     <div className="pt-20 pb-16">
@@ -83,6 +89,10 @@ export default async function CalculatorPage({ params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(calculatorSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       {/* Page Header */}
@@ -174,6 +184,19 @@ export default async function CalculatorPage({ params }) {
             </div>
           </div>
 
+        </div>
+
+        {/* Related calculators */}
+        <div className="mt-12">
+          <h2 className="text-2xl font-bold text-white mb-4">Related sand calculators</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {related.map((item) => (
+              <a key={item.slug} href={`/calculators/${item.slug}`} className="card-glass p-5 hover:border-primary-500/40 transition-colors">
+                <span className="block text-white font-semibold mb-1">{item.name}</span>
+                <span className="block text-gray-500 text-sm leading-relaxed">{item.intro}</span>
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* SEO Description Section */}

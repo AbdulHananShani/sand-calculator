@@ -62,7 +62,14 @@ export default function AdminPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeTab, setActiveTab]       = useState('create');
 
-  // ── Load blogs when logged in ────────────────────────────
+  // ── Restore server session, then load blogs ──────────────
+  useEffect(() => {
+    fetch('/api/admin/login')
+      .then((res) => res.json())
+      .then((data) => setIsLoggedIn(Boolean(data.authenticated)))
+      .catch(() => {});
+  }, []);
+
   useEffect(() => {
     if (isLoggedIn) fetchBlogs();
   }, [isLoggedIn]);
@@ -87,14 +94,30 @@ export default function AdminPage() {
   };
 
   // ── Login ────────────────────────────────────────────────
-  const handleLogin = () => {
-    const correct = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'admin123';
-    if (password === correct) {
-      setIsLoggedIn(true);
-      setAuthError('');
-    } else {
-      setAuthError('Incorrect password. Please try again.');
+  const handleLogin = async () => {
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.authenticated) {
+        setIsLoggedIn(true);
+        setPassword('');
+        setAuthError('');
+      } else {
+        setAuthError(data.error || 'Incorrect password. Please try again.');
+      }
+    } catch {
+      setAuthError('Network error. Please try again.');
     }
+  };
+
+  const handleLogout = async () => {
+    await fetch('/api/admin/login', { method: 'DELETE' }).catch(() => {});
+    setIsLoggedIn(false);
+    setBlogs([]);
   };
 
   // ── Start editing a post ─────────────────────────────────
@@ -238,7 +261,7 @@ export default function AdminPage() {
             </p>
           </div>
           <button
-            onClick={() => setIsLoggedIn(false)}
+            onClick={handleLogout}
             className="btn-secondary flex items-center gap-2 text-sm"
           >
             <LogOut className="w-4 h-4" />

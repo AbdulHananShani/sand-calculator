@@ -8,7 +8,8 @@
 // PLACEMENT: src/app/blog/[slug]/page.js (REPLACE)
 // ============================================================
 
-import { getBlogBySlug, getAllBlogs, formatDate } from '@/lib/blogUtils';
+import { getBlogBySlug, getBlogSummaries, formatDate } from '@/lib/blogUtils';
+import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Clock, User, Calendar, Tag, List } from 'lucide-react';
@@ -17,7 +18,7 @@ import FaqSection from '@/components/FaqSection';
 
 // ── Generate static paths ────────────────────────────────────
 export async function generateStaticParams() {
-  const blogs = await getAllBlogs();
+  const blogs = await getBlogSummaries();
   return blogs.map((blog) => ({ slug: blog.slug }));
 }
 
@@ -26,14 +27,21 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const blog = await getBlogBySlug(slug);
   if (!blog) return {};
+  const url = `https://www.sandcalculator.online/blog/${blog.slug}`;
   return {
     title: blog.title,
     description: blog.excerpt,
+    alternates: { canonical: url },
     openGraph: {
       title: blog.title,
       description: blog.excerpt,
       type: 'article',
+      url,
+      publishedTime: blog.created_at,
+      modifiedTime: blog.updated_at || blog.created_at,
+      authors: [blog.author || 'Sand Calculator'],
     },
+    twitter: { card: 'summary_large_image', title: blog.title, description: blog.excerpt },
   };
 }
 
@@ -76,11 +84,30 @@ export default async function BlogPostPage({ params }) {
 
   // Extract headings for TOC and add IDs to content
   const headings    = extractHeadings(blog.content);
-  const htmlContent = addHeadingIds(blog.content);
+  const htmlContent = addHeadingIds(sanitizeHtml(blog.content));
   const hasToc      = headings.length >= 3;
+
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: blog.title,
+    description: blog.excerpt,
+    url: `https://www.sandcalculator.online/blog/${blog.slug}`,
+    datePublished: blog.created_at,
+    dateModified: blog.updated_at || blog.created_at,
+    author: { '@type': 'Person', name: blog.author || 'Sand Calculator' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Sand Calculator',
+      logo: { '@type': 'ImageObject', url: 'https://www.sandcalculator.online/logo.png' },
+    },
+    mainEntityOfPage: `https://www.sandcalculator.online/blog/${blog.slug}`,
+    inLanguage: 'en-US',
+  };
 
   return (
     <div className="pt-20 pb-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
 
       {/* ── Page Header ──────────────────────────────────── */}
       <div className="bg-gradient-to-b from-dark-900 to-dark-950 border-b border-gray-800/50 py-12">

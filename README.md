@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Sand Calculator
 
-## Getting Started
+Free US-focused sand calculators (cubic yards, US tons, 50 lb bags) plus SEO guides.
+Live at https://www.sandcalculator.online — Next.js on Vercel, blog posts in Supabase,
+images on Cloudinary.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local   # fill in values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables (Vercel → Settings → Environment Variables)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+See `.env.example`. Important security notes:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+- `ADMIN_PASSWORD` is **server-side only**. Never use a `NEXT_PUBLIC_` password:
+  anything prefixed `NEXT_PUBLIC_` is shipped to every visitor's browser.
+  Set a new strong password and delete any old `NEXT_PUBLIC_ADMIN_PASSWORD`.
+- `ADMIN_API_TOKEN` is a long random token for authorized automation.
+  Blog create/update/delete and image upload require either an admin
+  session cookie (from `/admin` login) or `Authorization: Bearer <token>`.
+- `SUPABASE_SERVICE_ROLE_KEY` and `CLOUDINARY_API_SECRET` are server secrets.
+  Never commit real values; `.env.local` is gitignored.
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` (e.g. `G-XXXXXXX`) and
+  `NEXT_PUBLIC_ADSENSE_CLIENT_ID` (e.g. `ca-pub-...`) enable Google
+  Analytics / AdSense when set. These IDs are public by design.
 
-## Learn More
+## Blog publishing API
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+curl -X POST https://www.sandcalculator.online/api/blogs \
+  -H "Authorization: Bearer $ADMIN_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"...","excerpt":"...","content":"<h2>...</h2><p>...</p>",
+       "author":"Sand Calculator Team","category":"Guides",
+       "faqs":[{"question":"...","answer":"..."}]}'
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Posts render server-side at `/blog/<slug>` and are included in `/sitemap.xml`
+automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Deploy
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Pushing to `main` on GitHub auto-deploys via Vercel. Set environment
+variables in Vercel **before** deploying changes that depend on them
+(especially `ADMIN_PASSWORD`, or admin login will be locked).

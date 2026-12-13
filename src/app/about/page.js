@@ -11,7 +11,8 @@ import { Calculator, Target, Users, Award, ArrowRight, CheckCircle } from 'lucid
 
 // ── SEO Metadata ─────────────────────────────────────────────
 export const metadata = {
-  title: 'About Us — Sand Calculator',
+  title: 'About Us',
+  alternates: { canonical: '/about' },
   description:
     'Learn about Sand Calculator — our mission to provide free, accurate, and professional sand estimation tools for construction, landscaping, and DIY projects worldwide.',
 };
@@ -22,7 +23,7 @@ const values = [
     icon: Target,
     title: 'Accuracy First',
     description:
-      'Every calculator uses real-life engineering formulas verified by construction professionals. We never guess — we calculate.',
+      'Every calculator shows its method and uses standard volume, density, and mix-ratio formulas, with a disclaimer to verify critical quantities.',
   },
   {
     icon: Users,
@@ -40,7 +41,7 @@ const values = [
     icon: Calculator,
     title: 'Real Formulas',
     description:
-      'We use industry-standard formulas for volume, weight, and material estimation — the same methods used by engineers and contractors on job sites.',
+      'We use standard formulas for volume, weight, and material estimation, and we update densities and guides as we review them.',
   },
 ];
 
@@ -125,7 +126,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 gap-4">
             {[
               { value: '10',    label: 'Free Calculators' },
-              { value: '100%',  label: 'Accuracy Focused' },
+              { value: 'US',  label: 'Yards, Tons & Bags' },
               { value: 'Free',  label: 'Always & Forever' },
               { value: 'Fast',  label: 'Instant Results' },
             ].map((stat) => (

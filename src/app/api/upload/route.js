@@ -8,6 +8,7 @@
 
 import { NextResponse } from 'next/server';
 import { v2 as cloudinary } from 'cloudinary';
+import { isAdminAuthorized, unauthorized } from '@/lib/adminAuth';
 
 // ── Configure Cloudinary ─────────────────────────────────────
 cloudinary.config({
@@ -18,15 +19,19 @@ cloudinary.config({
 
 // ── POST: Upload image to Cloudinary ─────────────────────────
 export async function POST(request) {
+  if (!isAdminAuthorized(request)) return unauthorized();
   try {
     const formData = await request.formData();
     const file     = formData.get('file');
 
-    if (!file) {
-      return NextResponse.json(
-        { error: 'No file provided' },
-        { status: 400 }
-      );
+    if (!file || typeof file === 'string') {
+      return NextResponse.json({ error: 'No file provided' }, { status: 400 });
+    }
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'].includes(file.type)) {
+      return NextResponse.json({ error: 'Only JPEG, PNG, WebP, GIF, or AVIF images are allowed.' }, { status: 400 });
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      return NextResponse.json({ error: 'Image must be 5 MB or smaller.' }, { status: 400 });
     }
 
     // Convert file to base64

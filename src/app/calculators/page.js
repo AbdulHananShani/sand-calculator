@@ -9,7 +9,8 @@ import CalculatorGrid from '@/components/CalculatorGrid';
 
 // ── SEO Metadata for Calculators page ───────────────────────
 export const metadata = {
-  title: 'All Sand Calculators — Free Online Sand Estimation Tools',
+  title: 'All Sand Calculators',
+  alternates: { canonical: '/calculators' },
   description:
     'Browse all 10 free sand calculators. Calculate sand for yards, pavers, aquariums, pools, sandboxes, artificial grass, brickwork, circles, cement, and concrete.',
 };
