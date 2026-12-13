@@ -21,6 +21,7 @@ export async function GET() {
     { url: '/privacy',     priority: '0.5', changefreq: 'monthly' },
     { url: '/contact',     priority: '0.5', changefreq: 'monthly' },
     { url: '/terms',       priority: '0.4', changefreq: 'monthly' },
+    { url: '/embed',       priority: '0.6', changefreq: 'monthly' },
   ];
 
   // ── Calculator pages ──────────────────────────────────────

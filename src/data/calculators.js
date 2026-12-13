@@ -216,4 +216,45 @@ export const calculators = [
     ],
   },
 
+
+  // ── 11. Polymeric Sand ─────────────────────────────────
+  {
+    slug: 'polymeric-sand-calculator',
+    name: 'Polymeric Sand Calculator',
+    icon: 'Grid3x3',
+    intro: 'Calculate how many 50 lb bags of polymeric sand you need for paver joints, based on patio area, paver size, joint width, and joint depth.',
+    description: `Polymeric sand only fills the joints between pavers, so the amount you need depends on joint volume — not patio area alone. Small pavers and wide joints can need three times as much sand per square foot as large slabs with narrow joints. This polymeric sand calculator works out the joint share of your surface from paver length, width, and joint width, multiplies it by area and fill depth, and converts the result to pounds and 50 lb bags with a 10% allowance for sweeping and settling. As a rough guide, narrow 1/8 inch joints on standard pavers use about 0.6 lb per square foot (one 50 lb bag covers roughly 65–85 sq ft), while 1/4 inch joints use about 1.2 lb per square foot. Always follow your product label for joint depth, weather window, and watering steps, and use bedding sand — not polymeric sand — for the layer under the pavers.`,
+    inputs: [
+      { id: 'area', label: 'Patio Area', placeholder: 'e.g. 300 (sq ft) — total paved area', unit: 'ft²' },
+      { id: 'paverLength', label: 'Paver Length', placeholder: 'e.g. 9 (inches)', unit: 'in' },
+      { id: 'paverWidth', label: 'Paver Width', placeholder: 'e.g. 6 (inches)', unit: 'in' },
+      { id: 'jointWidth', label: 'Joint Width', placeholder: 'e.g. 0.125 for 1/8 inch joints', unit: 'in' },
+      { id: 'jointDepth', label: 'Joint Fill Depth', placeholder: 'e.g. 2.25 (inches) — paver thickness minus 1/8 in', unit: 'in' },
+    ],
+  },
+
+  // ── 12. Sand Weight ────────────────────────────────────
+  {
+    slug: 'sand-weight-calculator',
+    name: 'Sand Weight Calculator',
+    icon: 'Layers',
+    intro: 'Convert cubic yards of sand to US tons, pounds, and 50 lb bags using the density of your sand type.',
+    description: `A cubic yard of typical dry sand weighs about 2,700 lb, or 1.35 US tons, at a density of 100 lb per cubic foot. That single conversion answers most sand weight questions: multiply cubic yards by 1.35 for tons, or divide tons by 1.35 to get cubic yards (one ton is about 0.74 cubic yards). The catch is moisture and grade — fine mason sand is closer to 1.28 tons per cubic yard, coarse concrete sand about 1.42, damp stockpile sand about 1.49, and saturated wet sand up to 1.62 tons per cubic yard. This sand weight calculator lets you pick the sand type so the cubic yards to tons conversion matches what your supplier loads and what your truck or trailer can legally carry. If you are ordering by the ton after heavy rain, part of that weight is water, so buying by volume can be the safer comparison.`,
+    inputs: [
+      { id: 'cubicYards', label: 'Sand Volume', placeholder: 'e.g. 2 (cubic yards)', unit: 'yd³' },
+    ],
+  },
+
+  // ── 13. Leveling Sand ──────────────────────────────────
+  {
+    slug: 'leveling-sand-calculator',
+    name: 'Leveling Sand Calculator',
+    icon: 'TreePine',
+    intro: 'Calculate cubic yards, US tons, and 50 lb bags of sand to level a lawn, by area and leveling depth.',
+    description: `Lawn leveling is done in thin passes: about 1/4 to 1/2 inch of sand at a time, worked into the turf so grass still shows through, then repeated in a later season if low spots remain. Covering 1,000 sq ft at 1/4 inch deep takes about 0.77 cubic yards of sand, and a 1/2 inch pass takes about 1.54 cubic yards — roughly 2.08 US tons or 84 bags of 50 lb before waste. This leveling sand calculator converts your lawn area and pass depth into cubic yards, tons, and bags with a 10% allowance for settling and aeration holes. Use washed, screened leveling or masonry sand, level during the active growing season for your grass type, and never bury living turf under more than about an inch in a single pass. Badly uneven lawns are a multi-season project, not one deep pour.`,
+    inputs: [
+      { id: 'area', label: 'Lawn Area', placeholder: 'e.g. 1000 (sq ft)', unit: 'ft²' },
+      { id: 'depth', label: 'Leveling Depth', placeholder: 'e.g. 0.5 (inches) — typical pass is 1/4 to 1/2 in', unit: 'in' },
+    ],
+  },
 ];

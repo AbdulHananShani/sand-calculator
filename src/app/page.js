@@ -85,6 +85,9 @@ export default async function HomePage() {
                 >
                   <div className="card-glass p-6 h-full flex flex-col gap-4 hover:border-accent-500/40 hover:-translate-y-1 transition-all duration-300">
 
+                    {blog.image?.src && (
+                      <img src={blog.image.src} alt={blog.image.alt || blog.title} className="w-full rounded-xl border border-gray-700/50" loading="lazy" />
+                    )}
                     {/* Category badge */}
                     <span className="inline-block bg-accent-500/10 text-accent-400 text-xs font-medium px-3 py-1 rounded-full border border-accent-500/20 w-fit">
                       {blog.category}
@@ -145,7 +148,7 @@ export default async function HomePage() {
         <div className="section-wrapper">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="flex flex-col gap-2">
-              <span className="text-4xl font-black text-gradient">10+</span>
+              <span className="text-4xl font-black text-gradient">13</span>
               <span className="text-gray-400 text-sm">Sand Calculators</span>
             </div>
             <div className="flex flex-col gap-2">

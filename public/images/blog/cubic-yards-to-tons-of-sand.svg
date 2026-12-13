@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="One cubic yard of dry sand equals 1.35 US tons, 2700 pounds and about 54 bags">
+  <rect width="1200" height="630" fill="#FAF6EF"/>
+  <circle cx="1080" cy="560" r="230" fill="#D9EDE8"/>
+  <text x="70" y="105" font-family="Arial, sans-serif" font-size="54" font-weight="800" fill="#201A15">Cubic Yards to Tons of Sand</text>
+  <text x="72" y="155" font-family="Arial, sans-serif" font-size="30" fill="#57534E">Typical dry sand at 100 lb per cubic foot</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="70" y="220" width="300" height="200" rx="24" fill="#0F766E"/>
+    <text x="220" y="320" font-size="72" font-weight="800" fill="#FFFFFF">1 yd³</text>
+    <text x="220" y="375" font-size="27" fill="#D9EDE8">27 cubic feet</text>
+    <text x="415" y="335" font-size="64" font-weight="800" fill="#B45309">=</text>
+    <rect x="470" y="220" width="300" height="200" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="620" y="320" font-size="72" font-weight="800" fill="#201A15">1.35</text>
+    <text x="620" y="375" font-size="27" fill="#57534E">US tons · 2,700 lb</text>
+    <text x="815" y="335" font-size="64" font-weight="800" fill="#B45309">≈</text>
+    <rect x="870" y="220" width="260" height="200" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="1000" y="320" font-size="72" font-weight="800" fill="#B45309">54</text>
+    <text x="1000" y="375" font-size="27" fill="#57534E">50 lb bags</text>
+  </g>
+  <path d="M0 545 Q300 470 600 535 T1200 520 L1200 630 L0 630 Z" fill="#E9C46A"/>
+  <text x="70" y="500" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#201A15">sandcalculator.online</text>
+</svg>

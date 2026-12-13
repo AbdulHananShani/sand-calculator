@@ -468,4 +468,20 @@ export const sandTypesByCalculator = {
     },
   ],
 
+
+  'polymeric-sand-calculator': [
+    { id: 'polymeric_sand', name: 'Polymeric Sand', density: DENSITIES.polymeric_sand, recommended: true, badge: 'FOR PAVER JOINTS', tagline: 'Binder sand that hardens in the joints', description: 'Fine sand with polymer binders, swept into paver joints and activated with water to resist weeds, ants, and washout.', properties: ['Hardens when wet', 'Weed resistant', 'Joint filling'], bestFor: ['Paver joints', 'Patios', 'Walkways'], warning: 'Follow the product label for depth and weather window.' },
+    { id: 'mason_sand', name: 'Mason Sand (joint fill)', density: DENSITIES.mason_sand, recommended: false, badge: null, tagline: 'Plain joint sand for comparison', description: 'Plain fine sand sometimes swept into joints; cheaper, but washes out and does not lock pavers like polymeric sand.', properties: ['Fine texture', 'Low cost'], bestFor: ['Budget joint fill'], warning: 'Not a polymeric substitute where locking is needed.' },
+  ],
+  'sand-weight-calculator': [
+    { id: 'mason_sand', name: 'Dry Mason / All-Purpose Sand', density: DENSITIES.mason_sand, recommended: true, badge: 'STANDARD 1.35 T/YD³', tagline: 'Typical dry sand baseline', description: 'The standard planning density for dry all-purpose sand: about 2,700 lb per cubic yard.', properties: ['100 lb/ft³', '1.35 tons/yd³'], bestFor: ['General conversion', 'Bulk orders'], warning: null },
+    { id: 'concrete_sand', name: 'Coarse Concrete Sand', density: DENSITIES.concrete_sand, recommended: false, badge: null, tagline: 'Heavier coarse grade', description: 'Coarse ASTM C33 style sand, about 2,835 lb per cubic yard.', properties: ['105 lb/ft³', '1.42 tons/yd³'], bestFor: ['Concrete', 'Paver bedding'], warning: null },
+    { id: 'fill_sand', name: 'Damp Stockpile Sand', density: DENSITIES.fill_sand, recommended: false, badge: null, tagline: 'Outdoor pile after rain', description: 'Damp sand weighs more for the same volume, about 2,970 lb per cubic yard.', properties: ['110 lb/ft³', '1.49 tons/yd³'], bestFor: ['Fill', 'Grading'], warning: 'Part of the scale weight is water.' },
+    { id: 'wet_sand', name: 'Wet / Saturated Sand', density: DENSITIES.wet_sand, recommended: false, badge: null, tagline: 'Rain-soaked sand', description: 'Saturated sand can reach about 3,240 lb per cubic yard. Check trailer payload before hauling.', properties: ['120 lb/ft³', '1.62 tons/yd³'], bestFor: ['Weight checks'], warning: 'Easy to overload a pickup or trailer.' },
+    { id: 'play_sand', name: 'Play Sand', density: DENSITIES.play_sand, recommended: false, badge: null, tagline: 'Washed fine sand', description: 'Washed play sand, about 2,565 lb per cubic yard.', properties: ['95 lb/ft³', '1.28 tons/yd³'], bestFor: ['Sandboxes'], warning: null },
+  ],
+  'leveling-sand-calculator': [
+    { id: 'mason_sand', name: 'Leveling / Mason Sand', density: DENSITIES.mason_sand, recommended: true, badge: 'BEST FOR LAWNS', tagline: 'Screened sand for topdressing passes', description: 'Clean screened sand that flows into low spots and works through turf during leveling.', properties: ['Screened', 'Flows well', 'Topdressing'], bestFor: ['Lawn leveling', 'Topdressing'], warning: null },
+    { id: 'horticultural_sand', name: 'Horticultural Sand', density: DENSITIES.horticultural_sand, recommended: false, badge: null, tagline: 'Coarse grit for drainage', description: 'Coarse grit that improves drainage in garden beds and lawn soil mixes.', properties: ['Drainage', 'Coarse grit'], bestFor: ['Soil amendment', 'Garden beds'], warning: null },
+  ],
 };

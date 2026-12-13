@@ -40,6 +40,7 @@ export async function generateMetadata({ params }) {
       publishedTime: blog.created_at,
       modifiedTime: blog.updated_at || blog.created_at,
       authors: [blog.author || 'Sand Calculator'],
+      images: blog.image?.src ? [{ url: `https://www.sandcalculator.online${blog.image.src}`, alt: blog.image.alt || blog.title }] : undefined,
     },
     twitter: { card: 'summary_large_image', title: blog.title, description: blog.excerpt },
   };
@@ -202,6 +203,9 @@ export default async function BlogPostPage({ params }) {
           <div className={`order-1 lg:order-2 ${hasToc ? 'lg:col-span-9' : 'lg:col-span-4'}`}>
             <div className="card-glass p-8 md:p-10">
 
+              {blog.image?.src && (
+                <img src={blog.image.src} alt={blog.image.alt || blog.title} className="blog-featured-image" />
+              )}
               {/* Excerpt */}
               <p className="text-lg text-gray-300 leading-relaxed border-l-4 border-primary-500 pl-4 mb-8 italic">
                 {blog.excerpt}

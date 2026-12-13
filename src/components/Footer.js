@@ -21,6 +21,9 @@ const calculatorLinks = [
   { href: '/calculators/sand-calculator-for-circles',            label: 'Sand for Circles' },
   { href: '/calculators/sand-calculator-for-mixing-with-cement', label: 'Sand for Cement' },
   { href: '/calculators/sand-calculator-for-concrete',           label: 'Sand for Concrete' },
+  { href: '/calculators/polymeric-sand-calculator',              label: 'Polymeric Sand' },
+  { href: '/calculators/sand-weight-calculator',                 label: 'Sand Weight' },
+  { href: '/calculators/leveling-sand-calculator',               label: 'Leveling Sand' },
 ];
 
 const quickLinks = [
@@ -31,6 +34,7 @@ const quickLinks = [
   { href: '/privacy',      label: 'Privacy Policy' },
   { href: '/contact',      label: 'Contact Us' },
   { href: '/terms',        label: 'Terms & Disclaimer' },
+  { href: '/embed',        label: 'Embed Calculator' },
 ];
 
 // ── Footer Component ─────────────────────────────────────────
@@ -117,7 +121,7 @@ export default function Footer() {
               Calculators
             </h3>
             <ul className="flex flex-col gap-2">
-              {calculatorLinks.slice(0, 5).map((link) => (
+              {calculatorLinks.slice(0, 7).map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -136,7 +140,7 @@ export default function Footer() {
               More Calculators
             </h3>
             <ul className="flex flex-col gap-2">
-              {calculatorLinks.slice(5).map((link) => (
+              {calculatorLinks.slice(7).map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

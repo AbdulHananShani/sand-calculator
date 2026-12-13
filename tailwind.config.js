@@ -1,7 +1,7 @@
 // tailwind.config.js
-// Configures Tailwind CSS with typography plugin and custom color palette
-
-/** @type {import('tailwindcss').Config} */
+// Warm light theme: cream/sand surfaces, deep teal primary, amber accent.
+// Legacy class names (dark-*, gray-*, text-white) are remapped to light-theme
+// values so every existing component flips consistently.
 module.exports = {
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -11,38 +11,21 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Primary brand color — deep teal
+        white: '#201A15',
         primary: {
-          50:  '#f0fdfa',
-          100: '#ccfbf1',
-          200: '#99f6e4',
-          300: '#5eead4',
-          400: '#2dd4bf',
-          500: '#14b8a6',
-          600: '#0d9488',
-          700: '#0f766e',
-          800: '#115e59',
-          900: '#134e4a',
+          50: '#EFF8F5', 100: '#D9EDE8', 200: '#B7DCD2', 300: '#115E59',
+          400: '#0F766E', 500: '#0D9488', 600: '#0F766E', 700: '#115E59',
+          800: '#134E4A', 900: '#123B38',
         },
-        // Accent — warm amber
-        accent: {
-          400: '#fbbf24',
-          500: '#f59e0b',
-          600: '#d97706',
+        accent: { 300: '#92400E', 400: '#B45309', 500: '#D97706', 600: '#B45309' },
+        dark: { 700: '#E7DCC8', 800: '#FFFFFF', 900: '#F5EDDD', 950: '#FAF6EF' },
+        gray: {
+          100: '#1C1917', 200: '#292524', 300: '#44403C', 400: '#57534E',
+          500: '#6B6259', 600: '#A89C8C', 700: '#D8CCB4', 800: '#E7DCC8', 900: '#F5EDDD',
         },
-        // Dark background tones
-        dark: {
-          800: '#1e293b',
-          900: '#0f172a',
-          950: '#020617',
-        }
       },
-      fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-      },
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
     },
   },
-  plugins: [
-    require('@tailwindcss/typography'),
-  ],
-}
+  plugins: [require('@tailwindcss/typography')],
+};

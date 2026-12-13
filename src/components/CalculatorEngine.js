@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { Calculator, RotateCcw, CheckCircle, ChevronDown, ChevronUp, Info } from 'lucide-react';
 import { sandTypesByCalculator, DENSITIES } from '@/data/sandTypes';
 
-// -- All 10 calculator formulas -------------------------------------------
+// -- All calculator formulas -------------------------------------------
 // Now use dynamic density from selected sand type
 const formulas = {
 
@@ -193,6 +193,54 @@ const formulas = {
       { label: 'Sand Required',         value: sandCubicFeet.toFixed(2),   unit: 'ft³' },
       { label: 'Sand Required',         value: sandCubicYards.toFixed(3),  unit: 'Cubic Yards' },
       { label: 'Sand Weight',           value: sandPounds.toFixed(0),      unit: 'Pounds' },
+    ];
+  },
+  'polymeric-sand-calculator': (inputs, density) => {
+    const area = parseFloat(inputs.area);
+    const L = parseFloat(inputs.paverLength);
+    const W = parseFloat(inputs.paverWidth);
+    const j = parseFloat(inputs.jointWidth);
+    const depth = parseFloat(inputs.jointDepth);
+    if ([area, L, W, j, depth].some((v) => isNaN(v) || v <= 0)) return null;
+    const jointShare = 1 - (L * W) / ((L + j) * (W + j));
+    const cubicFeet = area * jointShare * (depth / 12) * 1.10; // 10% sweeping/settling
+    const pounds = cubicFeet * density;
+    const bags50 = Math.ceil(pounds / 50);
+    return [
+      { label: 'Joint Share of Surface', value: (jointShare * 100).toFixed(2), unit: '%' },
+      { label: 'Sand Volume', value: cubicFeet.toFixed(2), unit: 'Cubic Feet' },
+      { label: 'Sand Weight', value: Math.round(pounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Bags Needed (50 lb)', value: bags50, unit: 'Bags' },
+      { label: 'Coverage per Bag', value: Math.round(area / bags50), unit: 'sq ft' },
+    ];
+  },
+
+  'sand-weight-calculator': (inputs, density) => {
+    const yards = parseFloat(inputs.cubicYards);
+    if (isNaN(yards) || yards <= 0) return null;
+    const cubicFeet = yards * 27;
+    const pounds = cubicFeet * density;
+    return [
+      { label: 'Weight', value: (pounds / 2000).toFixed(2), unit: 'US Tons' },
+      { label: 'Weight', value: Math.round(pounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Volume', value: cubicFeet.toFixed(1), unit: 'Cubic Feet' },
+      { label: 'Bags Equivalent (50 lb)', value: Math.ceil(pounds / 50), unit: 'Bags' },
+      { label: 'Tons per Cubic Yard', value: ((27 * density) / 2000).toFixed(2), unit: 'tons/yd³' },
+    ];
+  },
+
+  'leveling-sand-calculator': (inputs, density) => {
+    const area = parseFloat(inputs.area);
+    const depth = parseFloat(inputs.depth);
+    if (isNaN(area) || isNaN(depth) || area <= 0 || depth <= 0) return null;
+    const cubicFeet = area * (depth / 12) * 1.10; // 10% settling allowance
+    const cubicYards = cubicFeet / 27;
+    const pounds = cubicFeet * density;
+    return [
+      { label: 'Sand to Order', value: cubicYards.toFixed(2), unit: 'Cubic Yards' },
+      { label: 'Weight', value: (pounds / 2000).toFixed(2), unit: 'US Tons' },
+      { label: 'Weight', value: Math.round(pounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Bags Needed (50 lb)', value: Math.ceil(pounds / 50), unit: 'Bags' },
     ];
   },
 };

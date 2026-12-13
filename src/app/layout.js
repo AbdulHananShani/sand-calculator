@@ -150,7 +150,7 @@ export default function RootLayout({ children }) {
         <link rel="apple-touch-icon" href="/logo.png" />
 
         {/* ── Theme color for mobile browsers ── */}
-        <meta name="theme-color" content="#0d9488" />
+        <meta name="theme-color" content="#FAF6EF" />
 
         {/* ── Geo targeting (optional but helpful) ── */}
         <meta name="geo.region" content="US" />
