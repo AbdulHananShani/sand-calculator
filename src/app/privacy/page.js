@@ -177,7 +177,7 @@ any changes to this Privacy Policy constitutes your acceptance of the updated po
 or our data practices, please contact us at:
 
 Sand Calculator
-Email: contact@sandcalculator.online
+Email: <a href="mailto:contact@sandcalculator.online" className="text-primary-400 hover:underline">contact@sandcalculator.online</a>
 Website: www.sandcalculator.online
 
 We will do our best to respond to your inquiry within 30 business days. If you are

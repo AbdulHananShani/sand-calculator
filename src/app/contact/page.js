@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Mail, Calculator, BookOpen } from 'lucide-react';
+import ContactForm from '@/components/ContactForm';
 
 export const metadata = {
   title: 'Contact Us',
@@ -43,6 +44,7 @@ export default function ContactPage() {
             </Link>
           </div>
         </div>
+        <ContactForm />
       </div>
     </div>
   );
