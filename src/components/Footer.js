@@ -74,13 +74,13 @@ export default function Footer() {
             <div className="flex flex-col gap-2">
 
               {/* Email link */}
-              <a
-                href="mailto:contact@sandcalculator.online"
+              <Link
+                href="/contact"
                 className="flex items-center gap-2 text-gray-400 hover:text-primary-400 text-sm transition-colors duration-200"
               >
                 <Mail className="w-4 h-4" />
                 <span>contact@sandcalculator.online</span>
-              </a>
+              </Link>
 
               {/* Website link */}
               <a

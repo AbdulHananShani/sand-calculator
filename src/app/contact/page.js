@@ -23,12 +23,12 @@ export default function ContactPage() {
       </div>
       <div className="section-wrapper mt-12 max-w-3xl">
         <div className="card-glass p-8 flex flex-col gap-6">
-          <a href="mailto:contact@sandcalculator.online" className="flex items-center gap-4 text-gray-300 hover:text-primary-300 transition-colors">
+          <a href="#send-message" className="flex items-center gap-4 text-gray-300 hover:text-primary-300 transition-colors">
             <span className="w-11 h-11 rounded-xl bg-primary-600/20 border border-primary-500/30 flex items-center justify-center flex-shrink-0">
               <Mail className="w-5 h-5 text-primary-400" />
             </span>
             <span>
-              <span className="block font-semibold text-white">Email us</span>
+              <span className="block font-semibold text-white">Email us — use the form below</span>
               contact@sandcalculator.online
             </span>
           </a>

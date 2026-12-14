@@ -47,7 +47,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="card-glass p-8 mt-8">
+    <div id="send-message" className="card-glass p-8 mt-8 scroll-mt-24">
       <h2 className="text-2xl font-bold text-white mb-2">Send us a message</h2>
       <p className="text-gray-400 text-sm mb-6 leading-relaxed">
         Fill this in and choose how to send it. “Send with Gmail” opens Gmail in a new tab with everything pre-filled — just press send there. No account or sign-up needed on this site.
