@@ -26,7 +26,7 @@ See `.env.example`. Important security notes:
   Never commit real values; `.env.local` is gitignored.
 - `NEXT_PUBLIC_GA_MEASUREMENT_ID` (e.g. `G-XXXXXXX`) and
   `NEXT_PUBLIC_ADSENSE_CLIENT_ID` (e.g. `ca-pub-...`) enable Google
-  Analytics / AdSense when set. These IDs are public by design.
+  Analytics / AdSense when set. These IDs are public by design. GA4 is wired in production (measurement ID set in Vercel).
 
 ## Blog publishing API
 
