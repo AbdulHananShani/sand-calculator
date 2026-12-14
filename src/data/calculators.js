@@ -94,9 +94,9 @@ export const calculators = [
   // ── 5. Sand for Sandbox ────────────────────────────────
   {
     slug: 'sand-calculator-for-sandbox',
-    name: 'Sand Calculator for Sandbox',
+    name: 'Sandbox Sand Calculator — Play Sand Bags',
     icon: 'Castle',
-    intro: 'Find out how many bags of play sand you need to fill your sandbox perfectly.',
+    intro: 'Play sand calculator: find out how many 50 lb bags of play sand you need to fill your sandbox to the right depth.',
     description: `Filling a sandbox with the right amount of play sand ensures a safe, fun, and
     comfortable play experience for children. Our sandbox sand calculator estimates the
     volume and number of 50-pound bags of play sand required based on your sandbox dimensions
@@ -255,6 +255,20 @@ export const calculators = [
     inputs: [
       { id: 'area', label: 'Lawn Area', placeholder: 'e.g. 1000 (sq ft)', unit: 'ft²' },
       { id: 'depth', label: 'Leveling Depth', placeholder: 'e.g. 0.5 (inches) — typical pass is 1/4 to 1/2 in', unit: 'in' },
+    ],
+  },
+
+  // ── 14. Arena Sand ─────────────────────────────────────
+  {
+    slug: 'arena-sand-calculator',
+    name: 'Arena Sand Calculator',
+    icon: 'Layers',
+    intro: 'Calculate cubic yards, US tons, and bags of arena sand for a horse arena or riding ring footing.',
+    description: `Arena footing is usually installed 2 to 4 inches deep over a compacted base, and the depth you choose drives the order: a standard 100 ft by 200 ft arena at 3 inches deep needs about 185 cubic yards of sand before compaction and waste. This arena sand calculator converts arena length, width, and footing depth into cubic yards, US tons, and 50 lb bags with a 10% allowance, using washed angular arena sand density. Too little depth exposes the base and creates hard spots; too much makes footing deep, tiring, and harder to maintain. For most disciplines, start around 2.5 to 3 inches of washed, screened arena sand, ride on it, and top up in thin layers rather than overfilling at once. Confirm the delivered density with your supplier, since arena sand sold by the ton varies with moisture.`,
+    inputs: [
+      { id: 'length', label: 'Arena Length', placeholder: 'e.g. 200 (feet)', unit: 'ft' },
+      { id: 'width', label: 'Arena Width', placeholder: 'e.g. 100 (feet)', unit: 'ft' },
+      { id: 'depth', label: 'Footing Depth', placeholder: 'e.g. 3 (inches) — typical arena footing is 2 to 4 in', unit: 'in' },
     ],
   },
 ];

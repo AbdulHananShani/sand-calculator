@@ -35,7 +35,7 @@ const values = [
     icon: Award,
     title: 'Always Free',
     description:
-      'All 13 sand calculators are completely free to use with no registration, no hidden fees, and no limits. Professional results, zero cost.',
+      'All 14 sand calculators are completely free to use with no registration, no hidden fees, and no limits. Professional results, zero cost.',
   },
   {
     icon: Calculator,
@@ -112,7 +112,7 @@ export default function AboutPage() {
               costly errors.
             </p>
             <p className="text-gray-400 leading-relaxed mb-4">
-              We built a suite of 13 specialized calculators, each designed
+              We built a suite of 14 specialized calculators, each designed
               for a specific use case, using the same formulas trusted by
               civil engineers and construction professionals. Our tools save
               time, reduce material waste, and help you plan your projects
@@ -211,7 +211,7 @@ export default function AboutPage() {
             Ready to Calculate?
           </h2>
           <p className="text-gray-400 mb-6 max-w-xl mx-auto">
-            Choose from our 13 free professional sand calculators and get
+            Choose from our 14 free professional sand calculators and get
             accurate results for your project in seconds.
           </p>
           <Link

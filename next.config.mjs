@@ -35,6 +35,15 @@ const nextConfig = {
     ];
   },
 
+  async redirects() {
+    return [
+      {
+        source: '/blog/how-much-sand-do-you-actually-need-a-complete-guide-to-sand-calculation-for-every-project',
+        destination: '/blog/how-much-sand-do-i-need',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -24,6 +24,7 @@ const calculatorLinks = [
   { href: '/calculators/polymeric-sand-calculator',              label: 'Polymeric Sand' },
   { href: '/calculators/sand-weight-calculator',                 label: 'Sand Weight' },
   { href: '/calculators/leveling-sand-calculator',               label: 'Leveling Sand' },
+  { href: '/calculators/arena-sand-calculator',                  label: 'Arena Sand' },
 ];
 
 const quickLinks = [

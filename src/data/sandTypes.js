@@ -484,4 +484,9 @@ export const sandTypesByCalculator = {
     { id: 'mason_sand', name: 'Leveling / Mason Sand', density: DENSITIES.mason_sand, recommended: true, badge: 'BEST FOR LAWNS', tagline: 'Screened sand for topdressing passes', description: 'Clean screened sand that flows into low spots and works through turf during leveling.', properties: ['Screened', 'Flows well', 'Topdressing'], bestFor: ['Lawn leveling', 'Topdressing'], warning: null },
     { id: 'horticultural_sand', name: 'Horticultural Sand', density: DENSITIES.horticultural_sand, recommended: false, badge: null, tagline: 'Coarse grit for drainage', description: 'Coarse grit that improves drainage in garden beds and lawn soil mixes.', properties: ['Drainage', 'Coarse grit'], bestFor: ['Soil amendment', 'Garden beds'], warning: null },
   ],
+
+  'arena-sand-calculator': [
+    { id: 'sharp_sand', name: 'Washed Arena Sand', density: DENSITIES.sharp_sand, recommended: true, badge: 'ARENA FOOTING', tagline: 'Angular washed sand for footing', description: 'Washed, screened angular sand that knits together for stable arena footing without excessive dust.', properties: ['Angular grains', 'Low dust', 'Stable footing'], bestFor: ['Horse arenas', 'Riding rings'], warning: null },
+    { id: 'concrete_sand', name: 'Concrete Sand', density: DENSITIES.concrete_sand, recommended: false, badge: null, tagline: 'Coarse alternative', description: 'Coarse washed sand sometimes used for arena footing and base layers.', properties: ['Coarse', 'Compacts well'], bestFor: ['Arena base', 'Footing blends'], warning: null },
+  ],
 };

@@ -243,6 +243,21 @@ const formulas = {
       { label: 'Bags Needed (50 lb)', value: Math.ceil(pounds / 50), unit: 'Bags' },
     ];
   },
+  'arena-sand-calculator': (inputs, density) => {
+    const length = parseFloat(inputs.length);
+    const width = parseFloat(inputs.width);
+    const depth = parseFloat(inputs.depth);
+    if ([length, width, depth].some((v) => isNaN(v) || v <= 0)) return null;
+    const cubicFeet = length * width * (depth / 12) * 1.10; // 10% compaction/waste
+    const cubicYards = cubicFeet / 27;
+    const pounds = cubicFeet * density;
+    return [
+      { label: 'Sand to Order', value: cubicYards.toFixed(1), unit: 'Cubic Yards' },
+      { label: 'Weight', value: (pounds / 2000).toFixed(1), unit: 'US Tons' },
+      { label: 'Weight', value: Math.round(pounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Bags Equivalent (50 lb)', value: Math.ceil(pounds / 50), unit: 'Bags' },
+    ];
+  },
 };
 
 // -- CalculatorEngine Component -------------------------------------------
