@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="How many bags of play sand for a sandbox: 6 by 4 foot sandbox at 8 inches deep needs 16 cubic feet, 1,520 pounds, 31 bags of 50 lb">
+  <rect width="1200" height="630" fill="#FAF6EF"/>
+  <circle cx="1050" cy="60" r="220" fill="#F3E3C2"/>
+  <circle cx="80" cy="590" r="180" fill="#D9EDE8"/>
+  <text x="70" y="100" font-family="Arial, sans-serif" font-size="52" font-weight="800" fill="#201A15">Bags of Play Sand for a Sandbox</text>
+  <text x="72" y="150" font-family="Arial, sans-serif" font-size="30" fill="#57534E">6 ft × 4 ft sandbox · 8 inches deep</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="70" y="205" width="320" height="210" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="230" y="305" text-anchor="middle" font-size="76" font-weight="800" fill="#0F766E">16.0</text>
+    <text x="230" y="360" text-anchor="middle" font-size="28" fill="#57534E">cubic feet</text>
+    <rect x="440" y="205" width="320" height="210" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="600" y="305" text-anchor="middle" font-size="76" font-weight="800" fill="#B45309">1,520</text>
+    <text x="600" y="360" text-anchor="middle" font-size="28" fill="#57534E">pounds</text>
+    <rect x="810" y="205" width="320" height="210" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="970" y="305" text-anchor="middle" font-size="76" font-weight="800" fill="#0F766E">31</text>
+    <text x="970" y="360" text-anchor="middle" font-size="28" fill="#57534E">50 lb bags</text>
+  </g>
+  <path d="M120 545 Q360 455 600 530 T1080 520 L1080 630 L120 630 Z" fill="#E9C46A"/>
+  <path d="M120 565 Q400 490 700 550 T1080 545 L1080 630 L120 630 Z" fill="#D9A441" opacity="0.75"/>
+  <text x="70" y="495" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#201A15">sandcalculator.online</text>
+</svg>
