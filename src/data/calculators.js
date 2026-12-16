@@ -310,4 +310,105 @@ export const calculators = [
       { id: 'depth', label: 'Footing Depth', placeholder: 'e.g. 3 (inches) — typical arena footing is 2 to 4 in', unit: 'in' },
     ],
   },
+
+  // ── 15. Sharp Sand ─────────────────────────────────────
+  {
+    slug: 'sharp-sand-calculator',
+    name: 'Sharp Sand Calculator',
+    icon: 'Layers',
+    intro: 'Calculate cubic yards, US tons, and 50 lb bags of sharp sand for concrete, screed, bedding, and drainage layers.',
+    description: `Sharp sand is coarse, angular, washed sand used where grains need to lock together: concrete mixes, floor screed, paver bedding, and drainage layers. Because the angular grains pack tightly, sharp sand is denser than play or mason sand — about 108 lb per cubic foot, or roughly 1.46 US tons per cubic yard. This sharp sand calculator converts your area length, width, and layer depth into cubic yards, US tons, and 50 lb bags with a 10% allowance for compaction and waste. For a 10 ft by 10 ft area at 2 inches deep, expect about 0.68 cubic yards, just under 1 US ton, or 40 bags. Order sharp sand by the ton for screed and concrete work, and confirm whether your supplier sells it washed, since unwashed sharp sand carries clay and fines that weaken mixes.`,
+    inputs: [
+      { id: 'length', label: 'Area Length', placeholder: 'e.g. 10 (feet)', unit: 'ft' },
+      { id: 'width', label: 'Area Width', placeholder: 'e.g. 10 (feet)', unit: 'ft' },
+      { id: 'depth', label: 'Layer Depth', placeholder: 'e.g. 2 (inches)', unit: 'in' },
+    ],
+    guide: {
+      heading: 'How much sharp sand do I need?',
+      formula: 'Cubic feet = length (ft) × width (ft) × depth (in) ÷ 12 × 1.10 compaction allowance. Pounds = cubic feet × 108 (sharp sand density). Cubic yards = cubic feet ÷ 27.',
+      example: 'A 10 × 10 ft area at 2 inches deep: 10 × 10 × 2 ÷ 12 = 16.7 cubic feet, plus 10% compaction = 18.3 cubic feet (0.68 cubic yards). At 108 lb per cubic foot that is about 1,980 lb — just under 1 US ton, or 40 bags of 50 lb.',
+      tableTitle: 'Sharp sand for a 10 × 10 ft area by depth',
+      tableHead: ['Depth', 'Cubic yards', 'US tons', '50 lb bags'],
+      tableRows: [
+        ['1 inch', '0.34', '0.50', '20'],
+        ['2 inches', '0.68', '0.99', '40'],
+        ['3 inches', '1.02', '1.49', '60'],
+        ['4 inches', '1.36', '1.98', '80'],
+      ],
+      tableNote: 'Includes the 10% compaction allowance. Sharp sand compacts more than rounded sand, so do not skip the allowance on bedding and screed layers.',
+      faqs: [
+        { question: 'What is sharp sand used for?', answer: 'Concrete, floor screed, paver and slab bedding, and drainage layers — anywhere angular grains locking together gives strength and stability. It is not a play or sandbox sand because the grains are coarse and abrasive.' },
+        { question: 'How much does a cubic yard of sharp sand weigh?', answer: 'About 2,916 lb, or 1.46 US tons, at a typical density of 108 lb per cubic foot. Wet sharp sand weighs noticeably more, so a ton delivered after rain covers less volume.' },
+        { question: 'Sharp sand vs builder sand — what is the difference?', answer: 'Sharp sand is coarse and angular for strength in concrete and screed. Builder (mason) sand is finer and smoother for mortar and rendering, where workability matters more than grain lock.' },
+        { question: 'How many 50 lb bags of sharp sand make a cubic yard?', answer: 'About 59 bags. Bagged sharp sand makes sense for small repairs; past roughly 40 bags, bulk delivery by the ton or cubic yard is usually cheaper.' },
+      ],
+    },
+  },
+
+  // ── 16. Stabilized Sand ────────────────────────────────
+  {
+    slug: 'stabilized-sand-calculator',
+    name: 'Stabilized Sand Calculator',
+    icon: 'TreePine',
+    intro: 'Calculate cubic yards, US tons, and bags of stabilized sand or decomposed granite for paths, patios, and walkways.',
+    description: `Stabilized sand — usually decomposed granite or crushed stone fines blended with a binder — forms a firm, permeable surface for garden paths, patios, and walkways without concrete. It is typically installed 2 to 3 inches deep over a compacted base, then wetted and compacted so the binder sets. This stabilized sand calculator converts path length, width, and depth into cubic yards, US tons, and 50 lb bags with a 10% compaction allowance, using about 105 lb per cubic foot. A 20 ft by 4 ft path at 3 inches deep needs roughly 0.81 cubic yards, about 1.16 US tons, or 47 bags. Buy stabilized material pre-blended with binder where possible, keep the surface crowned slightly for drainage, and expect to top up and re-compact thin spots every year or two.`,
+    inputs: [
+      { id: 'length', label: 'Path Length', placeholder: 'e.g. 20 (feet)', unit: 'ft' },
+      { id: 'width', label: 'Path Width', placeholder: 'e.g. 4 (feet)', unit: 'ft' },
+      { id: 'depth', label: 'Layer Depth', placeholder: 'e.g. 3 (inches) — typical stabilized layer is 2 to 3 in', unit: 'in' },
+    ],
+    guide: {
+      heading: 'How much stabilized sand for a path?',
+      formula: 'Cubic feet = length (ft) × width (ft) × depth (in) ÷ 12 × 1.10 compaction allowance. Pounds = cubic feet × 105. Cubic yards = cubic feet ÷ 27.',
+      example: 'A 20 × 4 ft garden path at 3 inches deep: 20 × 4 × 3 ÷ 12 = 20 cubic feet, plus 10% compaction = 22 cubic feet (0.81 cubic yards). At 105 lb per cubic foot that is about 2,310 lb — 1.16 US tons, or 47 bags of 50 lb.',
+      tableTitle: 'Stabilized sand for a 4 ft wide path at 3 inches deep',
+      tableHead: ['Path length', 'Cubic yards', 'US tons', '50 lb bags'],
+      tableRows: [
+        ['10 ft', '0.41', '0.58', '24'],
+        ['20 ft', '0.81', '1.16', '47'],
+        ['30 ft', '1.22', '1.73', '70'],
+        ['50 ft', '2.04', '2.89', '116'],
+      ],
+      tableNote: 'Includes the 10% compaction allowance. Stabilized surfaces compact significantly when wetted and rolled, so ordering exactly the loose volume leaves the path thin.',
+      faqs: [
+        { question: 'How deep should stabilized sand be?', answer: 'About 2 to 3 inches over a compacted aggregate base for foot traffic. Thinner layers crack and rut; much deeper layers stay soft and waste material.' },
+        { question: 'Stabilized sand vs decomposed granite?', answer: 'Decomposed granite is the base material; stabilized decomposed granite has a binder mixed in so the surface sets firm and resists erosion. Plain DG stays looser and tracks more on shoes.' },
+        { question: 'How much does a cubic yard of stabilized sand weigh?', answer: 'Roughly 2,835 lb, or 1.42 US tons, at about 105 lb per cubic foot. Coverage at 3 inches deep is around 100 sq ft per cubic yard after compaction.' },
+        { question: 'Does stabilized sand need maintenance?', answer: 'Yes, light maintenance: rake and re-compact worn spots, top up thin areas, and keep drainage working so water does not sit on the surface. Expect a top-up every year or two on busy paths.' },
+      ],
+    },
+  },
+
+  // ── 17. Fill Sand ──────────────────────────────────────
+  {
+    slug: 'fill-sand-calculator',
+    name: 'Fill Sand Calculator',
+    icon: 'Layers',
+    intro: 'Calculate cubic yards and US tons of fill sand for backfilling, grading, trenches, and raising low areas.',
+    description: `Fill sand is inexpensive, dense sand used to backfill trenches, bed pipes, grade and raise low areas, and build up under slabs and pavers where finish quality does not matter. At about 110 lb per cubic foot it is one of the heaviest common sands — roughly 1.49 US tons per cubic yard. This fill sand calculator converts length, width, and fill depth into cubic yards, US tons, and 50 lb bag equivalents with a 10% allowance for compaction, because fill settles and must be compacted in layers. Raising a 20 ft by 10 ft area by 6 inches takes about 4.07 cubic yards, roughly 6.05 US tons. Compact fill sand in 4 to 6 inch lifts with water and a plate compactor; dumping the full depth at once leaves voids that settle later under slabs and pavers.`,
+    inputs: [
+      { id: 'length', label: 'Area Length', placeholder: 'e.g. 20 (feet)', unit: 'ft' },
+      { id: 'width', label: 'Area Width', placeholder: 'e.g. 10 (feet)', unit: 'ft' },
+      { id: 'depth', label: 'Fill Depth', placeholder: 'e.g. 6 (inches)', unit: 'in' },
+    ],
+    guide: {
+      heading: 'How much fill sand do I need?',
+      formula: 'Cubic feet = length (ft) × width (ft) × depth (in) ÷ 12 × 1.10 compaction allowance. Pounds = cubic feet × 110 (fill sand density). Cubic yards = cubic feet ÷ 27.',
+      example: 'Raising a 20 × 10 ft area by 6 inches: 20 × 10 × 6 ÷ 12 = 100 cubic feet, plus 10% compaction = 110 cubic feet (4.07 cubic yards). At 110 lb per cubic foot that is about 12,100 lb — 6.05 US tons, so order 6 to 6.5 tons delivered.',
+      tableTitle: 'Fill sand for a 20 × 10 ft area by depth',
+      tableHead: ['Fill depth', 'Cubic yards', 'US tons', '50 lb bags'],
+      tableRows: [
+        ['3 inches', '2.04', '3.03', '121'],
+        ['6 inches', '4.07', '6.05', '242'],
+        ['12 inches', '8.15', '12.10', '484'],
+      ],
+      tableNote: 'Includes the 10% compaction allowance. At these volumes always buy fill sand in bulk by the ton or cubic yard — bags are only for tiny patches.',
+      faqs: [
+        { question: 'What is fill sand used for?', answer: 'Backfilling trenches and foundations, bedding pipes, grading and raising low spots, and building up under slabs, pavers, and pools. It is chosen for price and compaction, not appearance.' },
+        { question: 'How much does a cubic yard of fill sand weigh?', answer: 'About 2,970 lb, or 1.49 US tons, at roughly 110 lb per cubic foot. A standard dump truck load of 10 cubic yards is therefore around 15 tons — check driveway and bridge limits before delivery.' },
+        { question: 'Fill sand vs topsoil for raising a yard?', answer: 'Use fill sand (or fill dirt) for the bulk raise and compaction, then a few inches of topsoil on top where grass or plants will grow. Pure fill sand has almost no nutrients and drains too fast for a lawn surface.' },
+        { question: 'How do I compact fill sand properly?', answer: 'Place it in 4 to 6 inch layers, wet each layer lightly, and run a plate compactor over it before adding the next. One deep loose dump settles unevenly and can crack slabs poured over it.' },
+      ],
+    },
+  },
 ];

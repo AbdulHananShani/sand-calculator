@@ -489,4 +489,16 @@ export const sandTypesByCalculator = {
     { id: 'sharp_sand', name: 'Washed Arena Sand', density: DENSITIES.sharp_sand, recommended: true, badge: 'ARENA FOOTING', tagline: 'Angular washed sand for footing', description: 'Washed, screened angular sand that knits together for stable arena footing without excessive dust.', properties: ['Angular grains', 'Low dust', 'Stable footing'], bestFor: ['Horse arenas', 'Riding rings'], warning: null },
     { id: 'concrete_sand', name: 'Concrete Sand', density: DENSITIES.concrete_sand, recommended: false, badge: null, tagline: 'Coarse alternative', description: 'Coarse washed sand sometimes used for arena footing and base layers.', properties: ['Coarse', 'Compacts well'], bestFor: ['Arena base', 'Footing blends'], warning: null },
   ],
+  'sharp-sand-calculator': [
+    { id: 'sharp_sand', name: 'Sharp Sand', density: DENSITIES.sharp_sand, recommended: true, badge: 'BEST FOR CONCRETE & SCREED', tagline: 'Coarse angular washed sand', description: 'Angular grains that lock together for concrete, screed, bedding, and drainage layers.', properties: ['Angular grains', 'High strength', 'Compacts firmly'], bestFor: ['Concrete', 'Screed', 'Bedding'], warning: null },
+    { id: 'concrete_sand', name: 'Concrete Sand', density: DENSITIES.concrete_sand, recommended: false, badge: null, tagline: 'Close alternative', description: 'Coarse washed sand graded for concrete mixes; a near substitute for sharp sand.', properties: ['Coarse', 'Washed'], bestFor: ['Concrete mixes'], warning: null },
+  ],
+  'stabilized-sand-calculator': [
+    { id: 'coarse_sand', name: 'Stabilized DG / Sand', density: DENSITIES.coarse_sand, recommended: true, badge: 'PATHS & PATIOS', tagline: 'Binder-blended decomposed granite', description: 'Decomposed granite or crushed fines with binder that sets firm yet stays permeable.', properties: ['Sets firm', 'Permeable', 'Natural look'], bestFor: ['Garden paths', 'Patios', 'Walkways'], warning: null },
+    { id: 'sharp_sand', name: 'Sharp Sand + Binder', density: DENSITIES.sharp_sand, recommended: false, badge: null, tagline: 'Site-mixed option', description: 'Angular sand blended with stabilizer on site where pre-blended material is unavailable.', properties: ['Angular', 'Firm surface'], bestFor: ['Paths'], warning: null },
+  ],
+  'fill-sand-calculator': [
+    { id: 'fill_sand', name: 'Fill Sand', density: DENSITIES.fill_sand, recommended: true, badge: 'BULK FILL', tagline: 'Dense economical bulk sand', description: 'Heavy, inexpensive sand for backfill, grading, and building up under slabs.', properties: ['Dense', 'Cheap in bulk', 'Compacts well'], bestFor: ['Backfill', 'Grading', 'Under slabs'], warning: null },
+    { id: 'concrete_sand', name: 'Concrete Sand', density: DENSITIES.concrete_sand, recommended: false, badge: null, tagline: 'Cleaner fill option', description: 'Washed coarse sand where cleaner fill is specified, at a higher price.', properties: ['Washed', 'Consistent'], bestFor: ['Pipe bedding'], warning: null },
+  ],
 };
