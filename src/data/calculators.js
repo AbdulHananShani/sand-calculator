@@ -110,6 +110,26 @@ export const calculators = [
       { id: 'width',  label: 'Sandbox Width',    placeholder: 'e.g. 4 (feet) — inner width of sandbox', unit: 'ft' },
       { id: 'depth',  label: 'Sand Fill Depth',  placeholder: 'e.g. 8 (inches) — typically 8-12 inches for kids', unit: 'in' },
     ],
+    guide: {
+      heading: 'How many bags of play sand for a sandbox?',
+      formula: 'Cubic feet = length (ft) × width (ft) × depth (in) ÷ 12. Pounds = cubic feet × 95 (play sand density). 50 lb bags = pounds ÷ 50, rounded up.',
+      example: 'A 6 × 4 ft sandbox filled 8 inches deep: 6 × 4 × 8 ÷ 12 = 16.0 cubic feet. At 95 lb per cubic foot that is 1,520 lb of play sand, so 31 bags of 50 lb. Add one spare bag if the sandbox walls bow outward or you want a top-up after settling.',
+      tableTitle: 'Play sand bags by sandbox size (8 inch fill depth)',
+      tableHead: ['Sandbox size', 'Cubic feet', 'Pounds', '50 lb bags'],
+      tableRows: [
+        ['4 × 4 ft', '10.7', '1,013', '21'],
+        ['5 × 5 ft', '16.7', '1,583', '32'],
+        ['6 × 4 ft', '16.0', '1,520', '31'],
+        ['8 × 8 ft', '42.7', '4,053', '82'],
+      ],
+      tableNote: 'For a 6 × 4 ft sandbox, depth changes the count fast: 6 inches needs 23 bags, 10 inches needs 38 bags, and 12 inches needs 46 bags. Measure the inside dimensions, not the outside frame.',
+      faqs: [
+        { question: 'How deep should sand be in a sandbox?', answer: 'About 8 to 12 inches suits most children: deep enough to dig and build, shallow enough to rake and cover easily. Fill to roughly one-third to one-half of the sandbox wall height so sand stays inside during play.' },
+        { question: 'How many 50 lb bags of play sand fill a 6 × 4 ft sandbox?', answer: 'At an 8 inch fill depth, about 31 bags (16 cubic feet, roughly 1,520 lb). At 6 inches it drops to 23 bags; at 12 inches it rises to 46 bags.' },
+        { question: 'Play sand or mason sand for a sandbox?', answer: 'Washed play sand is the safer choice for children because it is screened for sharp edges and contaminants. Mason sand is fine and clean but is not specifically made or tested for children\'s play.' },
+        { question: 'Should I buy bags or bulk play sand?', answer: 'Bags suit most home sandboxes and are easy to transport and store. Once you pass roughly 80 bags (an 8 × 8 ft sandbox at 8 inches), ask a local supplier for a bulk cubic-yard price — it is often cheaper, if you can move it.' },
+      ],
+    },
   },
 
   // ── 6. Sand for Artificial Grass ──────────────────────
@@ -214,6 +234,25 @@ export const calculators = [
       { id: 'thickness', label: 'Slab Thickness',  placeholder: 'e.g. 4 (inches) — typical slab is 4 inches thick', unit: 'in' },
       { id: 'ratio',     label: 'Sand Part in Mix', placeholder: 'e.g. 2 — for 1:2:4 mix enter 2 for sand part', unit: 'parts' },
     ],
+    guide: {
+      heading: 'How much sand do you need for concrete?',
+      formula: 'Concrete volume (ft³) = length × width × thickness (in) ÷ 12. Sand volume = concrete volume × sand part ÷ (1 + sand part + gravel part), where gravel is twice the sand part in this calculator (for example 1:2:4). Sand weight = sand ft³ × 105 lb for concrete sand.',
+      example: 'A 10 × 8 ft slab, 4 inches thick, in a 1:2:4 mix: concrete volume is 10 × 8 × 4 ÷ 12 = 26.67 cubic feet. Sand is 2 of 7 total parts, so 7.62 cubic feet (0.282 cubic yards), weighing about 800 lb or 0.40 US tons. Order a little extra for waste, spillage, and uneven subgrade — 5 to 10% is typical for small pours.',
+      tableTitle: 'Sand for a 10 × 8 ft, 4 inch slab by mix ratio',
+      tableHead: ['Mix (cement:sand:gravel)', 'Sand (ft³)', 'Sand (yd³)', 'Sand weight'],
+      tableRows: [
+        ['1:1.5:3 (stronger)', '7.27', '0.269', '764 lb (0.38 tons)'],
+        ['1:2:4 (general purpose)', '7.62', '0.282', '800 lb (0.40 tons)'],
+        ['1:3:6 (lean / blinding)', '8.00', '0.296', '840 lb (0.42 tons)'],
+      ],
+      tableNote: 'These are nominal volumetric proportions for estimating materials, not a structural mix design. For foundations, driveways, or anything load-bearing, follow your local code and the mix design or ready-mix supplier specification.',
+      faqs: [
+        { question: 'What sand is used for concrete?', answer: 'Concrete sand — a coarse, washed, well-graded fine aggregate (ASTM C33 in the US) — is the standard. Fine mason sand makes weaker, shrink-prone concrete and should be kept to non-structural decorative work.' },
+        { question: 'How much sand for a 10 × 8 ft concrete slab?', answer: 'At 4 inches thick in a 1:2:4 mix, about 7.62 cubic feet of sand (0.282 cubic yards, roughly 800 lb). A 6 inch slab of the same size needs about half as much again.' },
+        { question: 'Does this calculator include waste?', answer: 'No — it gives the net in-place quantity. Add 5 to 10% when ordering to cover spillage, over-excavation, and uneven ground, especially on small DIY pours.' },
+        { question: 'Bags or bulk sand for concrete?', answer: 'Below about half a cubic yard, 50 lb bags are convenient (800 lb is 16 bags). For a full cubic yard of sand or more, bulk delivery by the ton or cubic yard is usually much cheaper per pound.' },
+      ],
+    },
   },
 
 

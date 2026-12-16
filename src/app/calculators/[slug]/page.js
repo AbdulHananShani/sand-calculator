@@ -81,6 +81,16 @@ export default async function CalculatorPage({ params }) {
   };
 
   const related = calculators.filter((c) => c.slug !== calculator.slug).slice(0, 3);
+  const guide = calculator.guide;
+  const faqSchema = guide?.faqs?.length ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: guide.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  } : null;
 
   return (
     <div className="pt-20 pb-16">
@@ -94,6 +104,12 @@ export default async function CalculatorPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
 
       {/* Page Header */}
       <div className="bg-gradient-to-b from-dark-900 to-dark-950 border-b border-gray-800/50 py-12">
@@ -208,6 +224,47 @@ export default async function CalculatorPage({ params }) {
             {calculator.description}
           </p>
         </div>
+
+        {guide && (
+          <div className="mt-12 card-glass p-8">
+            <h2 className="text-2xl font-bold text-white mb-4">{guide.heading}</h2>
+            <h3 className="text-lg font-semibold text-white mb-2">Formula</h3>
+            <p className="text-gray-400 leading-relaxed mb-6">{guide.formula}</p>
+            <h3 className="text-lg font-semibold text-white mb-2">Worked example</h3>
+            <p className="text-gray-400 leading-relaxed mb-6">{guide.example}</p>
+            <h3 className="text-lg font-semibold text-white mb-3">{guide.tableTitle}</h3>
+            <div className="overflow-x-auto mb-3">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr>
+                    {guide.tableHead.map((head) => (
+                      <th key={head} className="text-left text-gray-300 font-semibold py-2 pr-4 border-b border-gray-700/50">{head}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {guide.tableRows.map((row) => (
+                    <tr key={row.join('-')}>
+                      {row.map((cell, i) => (
+                        <td key={i} className="text-gray-400 py-2 pr-4 border-b border-gray-700/30">{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-gray-500 text-sm leading-relaxed mb-8">{guide.tableNote}</p>
+            <h3 className="text-lg font-semibold text-white mb-3">Frequently asked questions</h3>
+            <div className="flex flex-col gap-5">
+              {guide.faqs.map((faq) => (
+                <div key={faq.question}>
+                  <h4 className="text-gray-200 font-medium mb-1">{faq.question}</h4>
+                  <p className="text-gray-400 leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
       </div>
     </div>
