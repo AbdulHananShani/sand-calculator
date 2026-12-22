@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Sharp sand vs builder sand comparison: sharp sand is coarse and angular for concrete, screed and paver bedding, builder sand is fine and smooth for mortar and pointing">
+  <rect width="1200" height="630" fill="#FAF6EF"/>
+  <circle cx="1050" cy="60" r="220" fill="#F3E3C2"/>
+  <circle cx="80" cy="590" r="180" fill="#D9EDE8"/>
+  <text x="70" y="100" font-family="Arial, sans-serif" font-size="52" font-weight="800" fill="#201A15">Sharp Sand vs Builder Sand</text>
+  <text x="72" y="150" font-family="Arial, sans-serif" font-size="30" fill="#57534E">Strength and drainage vs a smooth, workable mix</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="70" y="205" width="510" height="230" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="325" y="270" text-anchor="middle" font-size="40" font-weight="800" fill="#0F766E">Sharp sand</text>
+    <text x="325" y="325" text-anchor="middle" font-size="28" fill="#57534E">Coarse, angular grains</text>
+    <text x="325" y="375" text-anchor="middle" font-size="28" fill="#57534E">Concrete · screed · paver bedding</text>
+    <rect x="620" y="205" width="510" height="230" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="875" y="270" text-anchor="middle" font-size="40" font-weight="800" fill="#B45309">Builder sand</text>
+    <text x="875" y="325" text-anchor="middle" font-size="28" fill="#57534E">Fine, smooth grains</text>
+    <text x="875" y="375" text-anchor="middle" font-size="28" fill="#57534E">Mortar · pointing · render</text>
+  </g>
+  <text x="70" y="520" font-family="Arial, sans-serif" font-size="28" fill="#57534E">12 ft × 16 ft patio, 1 in bedding: 0.65 yd³ sharp sand, about 0.95 US tons</text>
+  <text x="70" y="565" font-family="Arial, sans-serif" font-size="24" fill="#57534E">sandcalculator.online</text>
+</svg>
