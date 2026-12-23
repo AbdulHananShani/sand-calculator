@@ -8,6 +8,7 @@
 
 import Link from 'next/link';
 import { Calculator, Target, Users, Award, ArrowRight, CheckCircle } from 'lucide-react';
+import { calculators } from '@/data/calculators';
 
 // ── SEO Metadata ─────────────────────────────────────────────
 export const metadata = {
@@ -35,7 +36,7 @@ const values = [
     icon: Award,
     title: 'Always Free',
     description:
-      'All 14 sand calculators are completely free to use with no registration, no hidden fees, and no limits. Professional results, zero cost.',
+      `All ${calculators.length} sand calculators are completely free to use with no registration, no hidden fees, and no limits. Professional results, zero cost.`,
   },
   {
     icon: Calculator,
@@ -60,6 +61,10 @@ const offerings = [
   'Polymeric Sand Calculator — bags for paver joints by joint width',
   'Sand Weight Calculator — cubic yards to US tons and pounds',
   'Leveling Sand Calculator — sand to level a lawn by area and depth',
+  'Arena Sand Calculator — footing depth and tonnage for horse arenas',
+  'Sharp Sand Calculator — concrete, screed, bedding, and drainage layers',
+  'Stabilized Sand Calculator — paths, patios, and walkways',
+  'Fill Sand Calculator — backfilling, grading, and trenches',
 ];
 
 // ── About Page Component ─────────────────────────────────────
@@ -112,7 +117,7 @@ export default function AboutPage() {
               costly errors.
             </p>
             <p className="text-gray-400 leading-relaxed mb-4">
-              We built a suite of 14 specialized calculators, each designed
+              We built a suite of {calculators.length} specialized calculators, each designed
               for a specific use case, using the same formulas trusted by
               civil engineers and construction professionals. Our tools save
               time, reduce material waste, and help you plan your projects
@@ -128,7 +133,7 @@ export default function AboutPage() {
           {/* Right — Stats card */}
           <div className="grid grid-cols-2 gap-4">
             {[
-              { value: '10',    label: 'Free Calculators' },
+              { value: String(calculators.length), label: 'Free Calculators' },
               { value: 'US',  label: 'Yards, Tons & Bags' },
               { value: 'Free',  label: 'Always & Forever' },
               { value: 'Fast',  label: 'Instant Results' },
@@ -211,7 +216,7 @@ export default function AboutPage() {
             Ready to Calculate?
           </h2>
           <p className="text-gray-400 mb-6 max-w-xl mx-auto">
-            Choose from our 14 free professional sand calculators and get
+            Choose from our {calculators.length} free professional sand calculators and get
             accurate results for your project in seconds.
           </p>
           <Link

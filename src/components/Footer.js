@@ -25,6 +25,9 @@ const calculatorLinks = [
   { href: '/calculators/sand-weight-calculator',                 label: 'Sand Weight' },
   { href: '/calculators/leveling-sand-calculator',               label: 'Leveling Sand' },
   { href: '/calculators/arena-sand-calculator',                  label: 'Arena Sand' },
+  { href: '/calculators/sharp-sand-calculator',                  label: 'Sharp Sand' },
+  { href: '/calculators/stabilized-sand-calculator',             label: 'Stabilized Sand' },
+  { href: '/calculators/fill-sand-calculator',                   label: 'Fill Sand' },
 ];
 
 const quickLinks = [
@@ -122,7 +125,7 @@ export default function Footer() {
               Calculators
             </h3>
             <ul className="flex flex-col gap-2">
-              {calculatorLinks.slice(0, 7).map((link) => (
+              {calculatorLinks.slice(0, 9).map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -141,7 +144,7 @@ export default function Footer() {
               More Calculators
             </h3>
             <ul className="flex flex-col gap-2">
-              {calculatorLinks.slice(7).map((link) => (
+              {calculatorLinks.slice(9).map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

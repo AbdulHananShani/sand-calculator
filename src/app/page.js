@@ -9,6 +9,7 @@ import HeroSection from '@/components/HeroSection';
 import CalculatorGrid from '@/components/CalculatorGrid';
 import Link from 'next/link';
 import { getBlogSummaries, formatDate } from '@/lib/blogUtils';
+import { calculators } from '@/data/calculators';
 import FaqSection from '@/components/FaqSection';
 import { ArrowRight, BookOpen } from 'lucide-react';
 
@@ -148,7 +149,7 @@ export default async function HomePage() {
         <div className="section-wrapper">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="flex flex-col gap-2">
-              <span className="text-4xl font-black text-gradient">13</span>
+              <span className="text-4xl font-black text-gradient">{calculators.length}</span>
               <span className="text-gray-400 text-sm">Sand Calculators</span>
             </div>
             <div className="flex flex-col gap-2">
