@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="How many 50 lb bags of sand are in a cubic yard: 54 bags, 27 cubic feet, about 2,700 pounds">
+  <rect width="1200" height="630" fill="#FAF6EF"/>
+  <circle cx="1050" cy="60" r="220" fill="#F3E3C2"/>
+  <circle cx="80" cy="590" r="180" fill="#D9EDE8"/>
+  <text x="70" y="100" font-family="Arial, sans-serif" font-size="50" font-weight="800" fill="#201A15">50 lb Bags in a Cubic Yard</text>
+  <text x="72" y="150" font-family="Arial, sans-serif" font-size="30" fill="#57534E">27 cubic feet &#247; 0.5 cubic feet per bag</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="70" y="205" width="330" height="230" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="235" y="300" text-anchor="middle" font-size="64" font-weight="800" fill="#0F766E">54</text>
+    <text x="235" y="360" text-anchor="middle" font-size="28" fill="#57534E">50 lb bags</text>
+    <rect x="435" y="205" width="330" height="230" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="600" y="300" text-anchor="middle" font-size="64" font-weight="800" fill="#B45309">27</text>
+    <text x="600" y="360" text-anchor="middle" font-size="28" fill="#57534E">cubic feet</text>
+    <rect x="800" y="205" width="330" height="230" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="965" y="300" text-anchor="middle" font-size="56" font-weight="800" fill="#0F766E">2,700</text>
+    <text x="965" y="360" text-anchor="middle" font-size="28" fill="#57534E">pounds (1.35 tons)</text>
+  </g>
+  <text x="70" y="520" font-family="Arial, sans-serif" font-size="28" fill="#57534E">Half a yard = 27 bags &#183; 2 yards = 108 bags &#183; always round up</text>
+  <text x="70" y="565" font-family="Arial, sans-serif" font-size="24" fill="#57534E">sandcalculator.online</text>
+</svg>
