@@ -6,7 +6,11 @@
 // PLACEMENT: src/data/calculators.js (REPLACE existing file)
 // ============================================================
 
-export const calculators = [
+import { expansionCalculators } from './expansionCalculators';
+
+export { categories, categoryBySlug } from './categories';
+
+const baseCalculators = [
 
   // ── 1. Sand for Yards ──────────────────────────────────
   {
@@ -412,3 +416,20 @@ export const calculators = [
     },
   },
 ];
+
+const baseCategoryBySlug = {
+  'sand-calculator-for-brickwork': 'cement-and-masonry-calculators',
+  'sand-calculator-for-mixing-with-cement': 'cement-and-masonry-calculators',
+  'sand-calculator-for-concrete': 'cement-and-masonry-calculators',
+};
+
+export const calculators = [
+  ...baseCalculators.map((calc) => ({
+    ...calc,
+    category: baseCategoryBySlug[calc.slug] || 'sand-calculators',
+  })),
+  ...expansionCalculators,
+];
+
+export const calculatorsByCategory = (categorySlug) =>
+  calculators.filter((calc) => calc.category === categorySlug);

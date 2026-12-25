@@ -5,7 +5,7 @@
 // PLACEMENT: src/app/calculators/[slug]/page.js (REPLACE)
 // ============================================================
 
-import { calculators } from '@/data/calculators';
+import { calculators, categoryBySlug } from '@/data/calculators';
 import { notFound } from 'next/navigation';
 import CalculatorEngine from '@/components/CalculatorEngine';
 
@@ -70,17 +70,22 @@ export default async function CalculatorPage({ params }) {
     inLanguage: 'en-US',
   };
 
+  const category = categoryBySlug[calculator.category];
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
       { '@type': 'ListItem', position: 2, name: 'Calculators', item: `${BASE_URL}/calculators` },
-      { '@type': 'ListItem', position: 3, name: calculator.name, item: `${BASE_URL}/calculators/${calculator.slug}` },
+      ...(category ? [{ '@type': 'ListItem', position: 3, name: category.name, item: `${BASE_URL}/categories/${category.slug}` }] : []),
+      { '@type': 'ListItem', position: category ? 4 : 3, name: calculator.name, item: `${BASE_URL}/calculators/${calculator.slug}` },
     ],
   };
 
-  const related = calculators.filter((c) => c.slug !== calculator.slug).slice(0, 3);
+  const related = [
+    ...calculators.filter((c) => c.slug !== calculator.slug && c.category === calculator.category),
+    ...calculators.filter((c) => c.slug !== calculator.slug && c.category !== calculator.category),
+  ].slice(0, 3);
   const guide = calculator.guide;
   const faqSchema = guide?.faqs?.length ? {
     '@context': 'https://schema.org',
@@ -121,6 +126,12 @@ export default async function CalculatorPage({ params }) {
             <span>/</span>
             <a href="/calculators" className="hover:text-primary-400 transition-colors">Calculators</a>
             <span>/</span>
+            {category && (
+              <>
+                <a href={`/categories/${category.slug}`} className="hover:text-primary-400 transition-colors">{category.name}</a>
+                <span>/</span>
+              </>
+            )}
             <span className="text-gray-300">{calculator.name}</span>
           </div>
 
@@ -204,7 +215,7 @@ export default async function CalculatorPage({ params }) {
 
         {/* Related calculators */}
         <div className="mt-12">
-          <h2 className="text-2xl font-bold text-white mb-4">Related sand calculators</h2>
+          <h2 className="text-2xl font-bold text-white mb-4">Related calculators</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {related.map((item) => (
               <a key={item.slug} href={`/calculators/${item.slug}`} className="card-glass p-5 hover:border-primary-500/40 transition-colors">

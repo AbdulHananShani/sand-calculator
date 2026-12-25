@@ -300,6 +300,244 @@ const formulas = {
       { label: 'Bags Equivalent (50 lb)', value: Math.ceil(pounds / 50), unit: 'Bags' },
     ];
   },
+  // ── Expansion calculators (2026-12-25) ───────────────────
+  'pool-filter-sand-calculator': (inputs, density) => {
+    const diameter = parseFloat(inputs.diameter);
+    if (isNaN(diameter) || diameter < 10 || diameter > 48) return null;
+    const chart = [[12, 50], [14, 50], [16, 100], [18, 150], [19, 175], [21, 200], [22, 250], [24, 300], [27, 350], [30, 500], [36, 700]];
+    let base = chart[chart.length - 1][1];
+    if (diameter <= chart[0][0]) base = chart[0][1];
+    else {
+      for (let i = 1; i < chart.length; i += 1) {
+        if (diameter <= chart[i][0]) {
+          const [d1, w1] = chart[i - 1];
+          const [d2, w2] = chart[i];
+          base = w1 + ((w2 - w1) * (diameter - d1)) / (d2 - d1);
+          break;
+        }
+      }
+    }
+    const factor = density / 100; // 1 silica, 0.8 glass, 0.5 zeolite
+    const pounds = Math.round((base * factor) / 25) * 25;
+    const bagSize = factor === 0.5 ? 25 : factor === 0.8 ? 40 : 50;
+    const filterArea = Math.PI * Math.pow(diameter / 24, 2);
+    return [
+      { label: 'Media Charge (est.)', value: pounds.toLocaleString('en-US'), unit: 'Pounds' },
+      { label: `Bags Needed (${bagSize} lb)`, value: Math.ceil(pounds / bagSize), unit: 'Bags' },
+      { label: 'Filter Area', value: filterArea.toFixed(2), unit: 'sq ft' },
+      { label: 'Tank Diameter', value: diameter, unit: 'inches' },
+    ];
+  },
+  'aggregate-calculator': (inputs, density) => {
+    const l = parseFloat(inputs.length); const w = parseFloat(inputs.width);
+    const d = parseFloat(inputs.depth); const waste = parseFloat(inputs.waste);
+    const price = parseFloat(inputs.pricePerTon);
+    if ([l, w, d].some((v) => isNaN(v) || v <= 0) || isNaN(waste) || waste < 0) return null;
+    const netFeet = l * w * (d / 12);
+    const orderFeet = netFeet * (1 + waste / 100);
+    const yards = orderFeet / 27;
+    const pounds = orderFeet * density;
+    const tons = pounds / 2000;
+    const results = [
+      { label: 'Aggregate to Order', value: yards.toFixed(2), unit: 'Cubic Yards' },
+      { label: 'Weight', value: tons.toFixed(2), unit: 'US Tons' },
+      { label: 'Weight', value: Math.round(pounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Truckloads (10 yd³)', value: Math.ceil(yards / 10), unit: 'Loads' },
+      { label: 'Net Volume (no allowance)', value: (netFeet / 27).toFixed(2), unit: 'Cubic Yards' },
+    ];
+    if (!isNaN(price) && price > 0) {
+      results.push({ label: 'Material Cost (est.)', value: `$${Math.round(tons * price).toLocaleString('en-US')}`, unit: `at $${price}/ton` });
+    }
+    return results;
+  },
+  'gravel-calculator': (inputs, density) => {
+    const l = parseFloat(inputs.length); const w = parseFloat(inputs.width);
+    const d = parseFloat(inputs.depth); const waste = parseFloat(inputs.waste);
+    if ([l, w, d].some((v) => isNaN(v) || v <= 0) || isNaN(waste) || waste < 0) return null;
+    const feet = l * w * (d / 12) * (1 + waste / 100);
+    const pounds = feet * density;
+    return [
+      { label: 'Gravel to Order', value: (feet / 27).toFixed(2), unit: 'Cubic Yards' },
+      { label: 'Weight', value: (pounds / 2000).toFixed(2), unit: 'US Tons' },
+      { label: 'Weight', value: Math.round(pounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Bags Equivalent (50 lb)', value: Math.ceil(pounds / 50), unit: 'Bags' },
+    ];
+  },
+  'crushed-stone-calculator': (inputs, density) => {
+    const l = parseFloat(inputs.length); const w = parseFloat(inputs.width);
+    const d = parseFloat(inputs.depth); const waste = parseFloat(inputs.waste);
+    if ([l, w, d].some((v) => isNaN(v) || v <= 0) || isNaN(waste) || waste < 0) return null;
+    const feet = l * w * (d / 12) * (1 + waste / 100);
+    const pounds = feet * density;
+    return [
+      { label: 'Stone to Order', value: (feet / 27).toFixed(2), unit: 'Cubic Yards' },
+      { label: 'Weight', value: (pounds / 2000).toFixed(2), unit: 'US Tons' },
+      { label: 'Weight', value: Math.round(pounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Tons per Cubic Yard', value: ((27 * density) / 2000).toFixed(2), unit: 'tons/yd³' },
+    ];
+  },
+  'drainage-rock-calculator': (inputs, density) => {
+    const length = parseFloat(inputs.length); const width = parseFloat(inputs.width);
+    const depth = parseFloat(inputs.depth); const pipe = parseFloat(inputs.pipeDiameter);
+    const waste = parseFloat(inputs.waste);
+    if ([length, width, depth].some((v) => isNaN(v) || v <= 0) || isNaN(pipe) || pipe < 0 || pipe >= width || isNaN(waste) || waste < 0) return null;
+    const trenchFeet = length * (width / 12) * (depth / 12);
+    const pipeFeet = Math.PI * Math.pow(pipe / 24, 2) * length;
+    const stoneFeet = (trenchFeet - pipeFeet) * (1 + waste / 100);
+    if (stoneFeet <= 0) return null;
+    const pounds = stoneFeet * density;
+    const fabric = length * ((width + 2 * depth) / 12);
+    return [
+      { label: 'Drainage Rock to Order', value: (stoneFeet / 27).toFixed(2), unit: 'Cubic Yards' },
+      { label: 'Weight', value: (pounds / 2000).toFixed(2), unit: 'US Tons' },
+      { label: 'Weight', value: Math.round(pounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Filter Fabric (line + wrap)', value: Math.ceil(fabric).toLocaleString('en-US'), unit: 'sq ft' },
+      { label: 'Bags Equivalent (50 lb)', value: Math.ceil(pounds / 50), unit: 'Bags' },
+    ];
+  },
+  'paver-base-calculator': (inputs, density) => {
+    const area = parseFloat(inputs.area); const depth = parseFloat(inputs.depth);
+    const waste = parseFloat(inputs.waste);
+    if ([area, depth].some((v) => isNaN(v) || v <= 0) || isNaN(waste) || waste < 0) return null;
+    const feet = area * (depth / 12) * (1 + waste / 100);
+    const pounds = feet * density;
+    return [
+      { label: 'Base Material to Order', value: (feet / 27).toFixed(2), unit: 'Cubic Yards' },
+      { label: 'Weight', value: (pounds / 2000).toFixed(2), unit: 'US Tons' },
+      { label: 'Weight', value: Math.round(pounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Coverage of Order', value: Math.round(area).toLocaleString('en-US'), unit: 'sq ft' },
+    ];
+  },
+  'dirt-calculator': (inputs, density) => {
+    const l = parseFloat(inputs.length); const w = parseFloat(inputs.width);
+    const d = parseFloat(inputs.depth); const compaction = parseFloat(inputs.compaction);
+    if ([l, w, d].some((v) => isNaN(v) || v <= 0) || isNaN(compaction) || compaction < 0) return null;
+    const finishedFeet = l * w * (d / 12);
+    const looseFeet = finishedFeet * (1 + compaction / 100);
+    const pounds = looseFeet * density;
+    return [
+      { label: 'Dirt to Order (loose)', value: (looseFeet / 27).toFixed(2), unit: 'Cubic Yards' },
+      { label: 'Weight', value: (pounds / 2000).toFixed(2), unit: 'US Tons' },
+      { label: 'Weight', value: Math.round(pounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Finished Volume', value: (finishedFeet / 27).toFixed(2), unit: 'Cubic Yards' },
+    ];
+  },
+  'topsoil-calculator': (inputs, density) => {
+    const l = parseFloat(inputs.length); const w = parseFloat(inputs.width);
+    const d = parseFloat(inputs.depth); const settling = parseFloat(inputs.settling);
+    if ([l, w, d].some((v) => isNaN(v) || v <= 0) || isNaN(settling) || settling < 0) return null;
+    const feet = l * w * (d / 12) * (1 + settling / 100);
+    const pounds = feet * density;
+    return [
+      { label: 'Topsoil to Order', value: (feet / 27).toFixed(2), unit: 'Cubic Yards' },
+      { label: 'Weight', value: (pounds / 2000).toFixed(2), unit: 'US Tons' },
+      { label: 'Weight', value: Math.round(pounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Bags Equivalent (0.75 ft³)', value: Math.ceil(feet / 0.75).toLocaleString('en-US'), unit: 'Bags' },
+    ];
+  },
+  'mulch-calculator': (inputs, density) => {
+    const l = parseFloat(inputs.length); const w = parseFloat(inputs.width);
+    const d = parseFloat(inputs.depth); const waste = parseFloat(inputs.waste);
+    if ([l, w, d].some((v) => isNaN(v) || v <= 0) || isNaN(waste) || waste < 0) return null;
+    const feet = l * w * (d / 12) * (1 + waste / 100);
+    const pounds = feet * density;
+    return [
+      { label: 'Mulch to Order', value: (feet / 27).toFixed(2), unit: 'Cubic Yards' },
+      { label: 'Bags Needed (2 ft³)', value: Math.ceil(feet / 2), unit: 'Bags' },
+      { label: 'Weight (dry, est.)', value: Math.round(pounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Coverage', value: Math.round(l * w).toLocaleString('en-US'), unit: 'sq ft' },
+    ];
+  },
+  'mortar-sand-calculator': (inputs, density) => {
+    const bricks = parseFloat(inputs.bricks); const joint = parseFloat(inputs.joint);
+    const ratio = parseFloat(inputs.ratio); const waste = parseFloat(inputs.waste);
+    if ([bricks, joint, ratio].some((v) => isNaN(v) || v <= 0) || isNaN(waste) || waste < 0) return null;
+    // Standard modular brick 7.625 x 3.625 x 2.25 in, single wythe.
+    const unitIn3 = (7.625 + joint) * 3.625 * (2.25 + joint);
+    const brickIn3 = 7.625 * 3.625 * 2.25;
+    const mortarFeet = ((unitIn3 - brickIn3) / 1728) * bricks * (1 + waste / 100);
+    const dryFeet = mortarFeet * 1.25;
+    const sandFeet = (dryFeet * ratio) / (ratio + 1);
+    const cementFeet = dryFeet / (ratio + 1);
+    const sandPounds = sandFeet * density;
+    return [
+      { label: 'Mortar Volume', value: mortarFeet.toFixed(2), unit: 'Cubic Feet' },
+      { label: 'Mortar Sand', value: sandFeet.toFixed(2), unit: 'Cubic Feet' },
+      { label: 'Sand Weight', value: Math.round(sandPounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Sand Weight', value: (sandPounds / 2000).toFixed(2), unit: 'US Tons' },
+      { label: 'Cement Bags (94 lb)', value: Math.ceil(cementFeet), unit: 'Bags' },
+    ];
+  },
+  'cement-calculator': (inputs) => {
+    const volume = parseFloat(inputs.volume); const sandRatio = parseFloat(inputs.sandRatio);
+    const gravelRatio = parseFloat(inputs.gravelRatio); const waste = parseFloat(inputs.waste);
+    if ([volume, sandRatio].some((v) => isNaN(v) || v <= 0) || isNaN(gravelRatio) || gravelRatio < 0 || isNaN(waste) || waste < 0) return null;
+    const dryFactor = gravelRatio > 0 ? 1.54 : 1.25;
+    const dryFeet = volume * dryFactor * (1 + waste / 100);
+    const totalParts = 1 + sandRatio + gravelRatio;
+    const cementFeet = dryFeet / totalParts;
+    const sandFeet = (dryFeet * sandRatio) / totalParts;
+    const gravelFeet = (dryFeet * gravelRatio) / totalParts;
+    const cementPounds = cementFeet * 94;
+    const waterGallons = (cementPounds * 0.5) / 8.34;
+    return [
+      { label: 'Cement Bags (94 lb)', value: Math.ceil(cementFeet), unit: 'Bags' },
+      { label: 'Cement Weight', value: Math.round(cementPounds).toLocaleString('en-US'), unit: 'Pounds' },
+      { label: 'Sand Required', value: sandFeet.toFixed(2), unit: 'Cubic Feet' },
+      { label: 'Sand Required', value: (sandFeet / 27).toFixed(2), unit: 'Cubic Yards' },
+      { label: 'Gravel Required', value: gravelFeet.toFixed(2), unit: 'Cubic Feet' },
+      { label: 'Mixing Water (est.)', value: waterGallons.toFixed(1), unit: 'Gallons' },
+    ];
+  },
+  'lawn-seed-calculator': (inputs) => {
+    const area = parseFloat(inputs.area); const preset = parseFloat(inputs.grassType);
+    const job = parseFloat(inputs.jobType); const custom = parseFloat(inputs.customRate);
+    const allowance = parseFloat(inputs.allowance); const bagSize = parseFloat(inputs.bagSize);
+    if ([area, preset, job, bagSize].some((v) => isNaN(v) || v <= 0) || isNaN(allowance) || allowance < 0) return null;
+    const rate = !isNaN(custom) && custom > 0 ? custom : preset;
+    const seed = (area / 1000) * rate * job * (1 + allowance / 100);
+    return [
+      { label: 'Seed to Buy', value: seed.toFixed(1), unit: 'Pounds' },
+      { label: `Bags Needed (${bagSize} lb)`, value: Math.ceil(seed / bagSize), unit: 'Bags' },
+      { label: 'Rate Applied', value: (rate * job).toFixed(2), unit: 'lb / 1,000 sq ft' },
+      { label: 'Coverage', value: Math.round(area).toLocaleString('en-US'), unit: 'sq ft' },
+    ];
+  },
+  'sod-calculator': (inputs) => {
+    const area = parseFloat(inputs.area); const waste = parseFloat(inputs.waste);
+    const pallet = parseFloat(inputs.palletCoverage); const piece = parseFloat(inputs.pieceCoverage);
+    const price = parseFloat(inputs.pricePerPallet);
+    if ([area, pallet, piece].some((v) => isNaN(v) || v <= 0) || isNaN(waste) || waste < 0) return null;
+    const orderArea = area * (1 + waste / 100);
+    const pallets = Math.ceil(orderArea / pallet);
+    const results = [
+      { label: 'Sod to Order', value: Math.ceil(orderArea).toLocaleString('en-US'), unit: 'sq ft' },
+      { label: 'Pallets Needed', value: pallets, unit: 'Pallets' },
+      { label: 'Pieces / Rolls', value: Math.ceil(orderArea / piece).toLocaleString('en-US'), unit: 'Pieces' },
+      { label: 'Leftover Coverage', value: Math.max(0, Math.round(pallets * pallet - orderArea)).toLocaleString('en-US'), unit: 'sq ft' },
+    ];
+    if (!isNaN(price) && price > 0) {
+      results.push({ label: 'Pallet Cost (est.)', value: `$${Math.round(pallets * price).toLocaleString('en-US')}`, unit: `at $${price}/pallet` });
+    }
+    return results;
+  },
+  'fertilizer-calculator': (inputs) => {
+    const area = parseFloat(inputs.area); const targetN = parseFloat(inputs.targetN);
+    const n = parseFloat(inputs.nPercent); const p = parseFloat(inputs.pPercent);
+    const k = parseFloat(inputs.kPercent); const bagWeight = parseFloat(inputs.bagWeight);
+    if ([area, targetN, n, bagWeight].some((v) => isNaN(v) || v <= 0) || [p, k].some((v) => isNaN(v) || v < 0) || n > 100 || p > 100 || k > 100) return null;
+    const perThousand = targetN / (n / 100);
+    const product = perThousand * (area / 1000);
+    return [
+      { label: 'Fertilizer to Apply', value: product.toFixed(1), unit: 'Pounds' },
+      { label: `Bags Needed (${bagWeight} lb)`, value: Math.ceil(product / bagWeight), unit: 'Bags' },
+      { label: 'Spreader Rate', value: perThousand.toFixed(2), unit: 'lb / 1,000 sq ft' },
+      { label: 'Nitrogen Delivered', value: ((product * n) / 100).toFixed(1), unit: 'Pounds N' },
+      { label: 'Phosphate Delivered', value: ((product * p) / 100).toFixed(1), unit: 'Pounds P₂O₅' },
+      { label: 'Potash Delivered', value: ((product * k) / 100).toFixed(1), unit: 'Pounds K₂O' },
+    ];
+  },
+
 };
 
 // -- CalculatorEngine Component -------------------------------------------
@@ -309,7 +547,9 @@ export default function CalculatorEngine({ calculator }) {
   const defaultSandType = sandTypes.find(s => s.recommended) || sandTypes[0];
 
   // -- State ----------------------------------------------------------
-  const [inputs, setInputs]             = useState({});
+  const [inputs, setInputs]             = useState(() => Object.fromEntries(
+    calculator.inputs.filter((inp) => inp.type === 'select').map((inp) => [inp.id, inp.options[0].value])
+  ));
   const [results, setResults]           = useState(null);
   const [error, setError]               = useState('');
   const [selectedSand, setSelectedSand] = useState(defaultSandType || null);
@@ -325,7 +565,7 @@ export default function CalculatorEngine({ calculator }) {
   // -- Handle calculate -----------------------------------------------
   const handleCalculate = () => {
     const missing = calculator.inputs.filter(
-      inp => !inputs[inp.id] || inputs[inp.id].trim() === ''
+      inp => !inp.optional && (!inputs[inp.id] || String(inputs[inp.id]).trim() === '')
     );
     if (missing.length > 0) {
       setError(`Please fill in: ${missing.map(m => m.label).join(', ')}`);
@@ -346,7 +586,9 @@ export default function CalculatorEngine({ calculator }) {
 
   // -- Handle reset ---------------------------------------------------
   const handleReset = () => {
-    setInputs({});
+    setInputs(Object.fromEntries(
+      calculator.inputs.filter((inp) => inp.type === 'select').map((inp) => [inp.id, inp.options[0].value])
+    ));
     setResults(null);
     setError('');
   };
@@ -364,8 +606,8 @@ export default function CalculatorEngine({ calculator }) {
               <span className="text-accent-400 text-sm font-bold">1</span>
             </div>
             <div>
-              <h3 className="text-white font-bold">Select Sand Type</h3>
-              <p className="text-gray-500 text-xs">Choose the right sand for accurate results</p>
+              <h3 className="text-white font-bold">Select {calculator.materialLabel || 'Sand Type'}</h3>
+              <p className="text-gray-500 text-xs">Choose the right material for accurate results</p>
             </div>
           </div>
 
@@ -420,7 +662,7 @@ export default function CalculatorEngine({ calculator }) {
                         </div>
                         <p className="text-gray-500 text-xs">{sand.tagline}</p>
                         <p className="text-primary-400 text-xs mt-1">
-                          Density: {sand.density} lb/ft³
+                          {sand.densityLabel || `Density: ${sand.density} lb/ft³`}
                         </p>
                       </div>
                     </div>
@@ -494,7 +736,7 @@ export default function CalculatorEngine({ calculator }) {
             <div className="mt-4 flex items-center gap-2 bg-primary-600/10 border border-primary-500/20 rounded-xl p-3">
               <CheckCircle className="w-4 h-4 text-primary-400 flex-shrink-0" />
               <p className="text-primary-300 text-xs">
-                Using <strong>{selectedSand.name}</strong> — density {selectedSand.density} lb/ft³
+                Using <strong>{selectedSand.name}</strong>{selectedSand.densityLabel ? ` — ${selectedSand.densityLabel}` : ` — density ${selectedSand.density} lb/ft³`}
               </p>
             </div>
           )}
@@ -539,18 +781,32 @@ export default function CalculatorEngine({ calculator }) {
                   {input.unit}
                 </span>
               </label>
-              <input
-                type="number"
-                id={`field-${input.id}`}
-                name={`field-${input.id}`}
-                min="0"
-                step="any"
-                value={inputs[input.id] || ''}
-                onChange={(e) => handleChange(input.id, e.target.value)}
-                placeholder={input.placeholder}
-                className="input-field"
-                autoComplete="off"
-              />
+              {input.type === 'select' ? (
+                <select
+                  id={`field-${input.id}`}
+                  name={`field-${input.id}`}
+                  value={inputs[input.id] || input.options[0].value}
+                  onChange={(e) => handleChange(input.id, e.target.value)}
+                  className="input-field"
+                >
+                  {input.options.map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  type="number"
+                  id={`field-${input.id}`}
+                  name={`field-${input.id}`}
+                  min="0"
+                  step="any"
+                  value={inputs[input.id] || ''}
+                  onChange={(e) => handleChange(input.id, e.target.value)}
+                  placeholder={input.placeholder}
+                  className="input-field"
+                  autoComplete="off"
+                />
+              )}
             </div>
           ))}
         </div>
@@ -588,7 +844,7 @@ export default function CalculatorEngine({ calculator }) {
             <div>
               <h2 className="text-white font-bold text-lg">Results</h2>
               <p className="text-gray-500 text-sm">
-                Based on {selectedSand ? selectedSand.name : 'standard sand'} at {selectedSand ? selectedSand.density : 100} lb/ft³
+                {selectedSand ? `Based on ${selectedSand.name}${selectedSand.densityLabel ? ` — ${selectedSand.densityLabel}` : ` at ${selectedSand.density} lb/ft³`}` : 'Based on your measurements and label rates'}
               </p>
             </div>
           </div>
@@ -641,7 +897,7 @@ export default function CalculatorEngine({ calculator }) {
 
           {/* Disclaimer */}
           <p className="text-gray-600 text-xs mt-4 text-center">
-            Results are estimates. Add 10% for waste. Actual weight varies with moisture content.
+            Results are estimates. Confirm density, coverage, and label rates with your supplier or product label before ordering.
           </p>
 
         </div>

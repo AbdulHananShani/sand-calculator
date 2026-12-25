@@ -33,7 +33,7 @@ export const metadata = {
     template: '%s | Sand Calculator',
   },
   description:
-    'Free sand calculator for cubic yards, US tons, and 50 lb bags. Estimate sand for yards, pavers, pools, sandboxes, aquariums, brickwork, and concrete.',
+    'Free sand and material calculators for cubic yards, US tons, and bags — sand, aggregate, gravel, topsoil, cement, lawn seed, sod, and fertilizer.',
   keywords: [
     'sand calculator',
     'sand estimator',
@@ -50,6 +50,16 @@ export const metadata = {
     'sand calculator online free',
     'sand weight calculator',
     'sand volume calculator',
+    'aggregate calculator',
+    'gravel calculator',
+    'crushed stone calculator',
+    'topsoil calculator',
+    'dirt calculator',
+    'mulch calculator',
+    'cement calculator',
+    'lawn seed calculator',
+    'sod calculator',
+    'fertilizer calculator',
   ],
 
 
@@ -103,7 +113,7 @@ const websiteSchema = {
   name: 'Sand Calculator',
   url: BASE_URL,
   description:
-    'Free online sand calculators for construction, landscaping, aquariums, pools, and more.',
+    'Free online material calculators for sand, aggregate, stone, soil, cement, and lawn projects.',
 };
 
 // ── Organization JSON-LD Schema ──────────────────────────────

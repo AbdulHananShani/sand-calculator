@@ -15,7 +15,7 @@ export const metadata = {
   title: 'About Us',
   alternates: { canonical: '/about' },
   description:
-    'Learn about Sand Calculator — our mission to provide free, accurate, and professional sand estimation tools for construction, landscaping, and DIY projects worldwide.',
+    'Learn about Sand Calculator — free material estimation tools for sand, aggregate, stone, soil, cement, and lawn projects, in cubic yards, US tons, and bags.',
 };
 
 // ── Our values data ──────────────────────────────────────────
@@ -36,7 +36,7 @@ const values = [
     icon: Award,
     title: 'Always Free',
     description:
-      `All ${calculators.length} sand calculators are completely free to use with no registration, no hidden fees, and no limits. Professional results, zero cost.`,
+      `All ${calculators.length} calculators are completely free to use with no registration, no hidden fees, and no limits. Professional results, zero cost.`,
   },
   {
     icon: Calculator,
@@ -47,25 +47,7 @@ const values = [
 ];
 
 // ── What we offer list ───────────────────────────────────────
-const offerings = [
-  'Sand Calculator for Yards — cubic yard estimation for landscaping',
-  'Sand Calculator for Pavers — bedding sand for patio and driveway projects',
-  'Sand Calculator for Aquarium — substrate depth for fish tanks',
-  'Sand Calculator for Pool — base sand and filter media estimation',
-  'Sand Calculator for Sandbox — play sand bag count for children',
-  'Sand Calculator for Artificial Grass — silica infill for synthetic turf',
-  'Sand Calculator for Brickwork — sharp sand for mortar and masonry',
-  'Sand Calculator for Circles — volume estimation for circular areas',
-  'Sand Calculator for Mixing with Cement — sand and cement ratios',
-  'Sand Calculator for Concrete — fine aggregate for concrete slabs',
-  'Polymeric Sand Calculator — bags for paver joints by joint width',
-  'Sand Weight Calculator — cubic yards to US tons and pounds',
-  'Leveling Sand Calculator — sand to level a lawn by area and depth',
-  'Arena Sand Calculator — footing depth and tonnage for horse arenas',
-  'Sharp Sand Calculator — concrete, screed, bedding, and drainage layers',
-  'Stabilized Sand Calculator — paths, patios, and walkways',
-  'Fill Sand Calculator — backfilling, grading, and trenches',
-];
+const offerings = calculators.map((calc) => `${calc.name} — ${calc.intro}`);
 
 // ── About Page Component ─────────────────────────────────────
 export default function AboutPage() {
@@ -91,9 +73,9 @@ export default function AboutPage() {
 
           {/* Subtitle */}
           <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            We build free, accurate, and professional sand estimation tools
-            for construction workers, landscapers, aquarium hobbyists,
-            and DIY enthusiasts around the world.
+            We build free, accurate material estimation tools for sand,
+            aggregate, stone, soil, cement, and lawn projects — for
+            contractors, landscapers, and DIY enthusiasts.
           </p>
 
         </div>
@@ -111,7 +93,7 @@ export default function AboutPage() {
             </h2>
             <p className="text-gray-400 leading-relaxed mb-4">
               Sand Calculator was created with one simple goal: to eliminate
-              guesswork from sand estimation. Before tools like ours existed,
+              guesswork from material estimation. Before tools like ours existed,
               contractors and homeowners had to manually calculate volumes,
               convert units, and estimate bag counts — a process prone to
               costly errors.
@@ -124,8 +106,8 @@ export default function AboutPage() {
               with confidence.
             </p>
             <p className="text-gray-400 leading-relaxed">
-              From a small backyard sandbox to a large commercial paving
-              project, Sand Calculator gives you accurate, instant results
+              From a small backyard sandbox to a driveway base or a new lawn,
+              Sand Calculator gives you accurate, instant results
               completely free of charge.
             </p>
           </div>
@@ -192,7 +174,7 @@ export default function AboutPage() {
             What We Offer
           </h2>
           <p className="text-gray-400 mb-8">
-            A complete library of sand calculators for every project type
+            A complete library of material calculators, organized by category
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -216,7 +198,7 @@ export default function AboutPage() {
             Ready to Calculate?
           </h2>
           <p className="text-gray-400 mb-6 max-w-xl mx-auto">
-            Choose from our {calculators.length} free professional sand calculators and get
+            Choose from our {calculators.length} free professional calculators and get
             accurate results for your project in seconds.
           </p>
           <Link

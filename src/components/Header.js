@@ -17,6 +17,7 @@ import { Menu, X } from 'lucide-react';
 const navLinks = [
   { href: '/',             label: 'Home' },
   { href: '/calculators', label: 'Calculators' },
+  { href: '/calculators#categories', label: 'Categories' },
   { href: '/blog',         label: 'Blog' },
   { href: '/about',        label: 'About' },
 ];
@@ -77,7 +78,7 @@ export default function Header() {
           {/* ── Desktop Navigation ───────────────────────── */}
           <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = pathname === link.href || (link.href === '/calculators' && (pathname.startsWith('/calculators/') || pathname.startsWith('/categories/')));
               return (
                 <Link
                   key={link.href}
@@ -114,14 +115,14 @@ export default function Header() {
       {/* ── Mobile Dropdown Menu ──────────────────────────── */}
       <div
         className={`md:hidden transition-all duration-300 overflow-hidden ${
-          menuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'
+          menuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
         <div className="bg-dark-900/95 backdrop-blur-md border-t border-gray-800/50 px-4 py-3 flex flex-col gap-1">
 
           {/* Mobile nav links */}
           {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = pathname === link.href || (link.href === '/calculators' && (pathname.startsWith('/calculators/') || pathname.startsWith('/categories/')));
             return (
               <Link
                 key={link.href}

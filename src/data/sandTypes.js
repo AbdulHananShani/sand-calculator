@@ -502,3 +502,93 @@ export const sandTypesByCalculator = {
     { id: 'concrete_sand', name: 'Concrete Sand', density: DENSITIES.concrete_sand, recommended: false, badge: null, tagline: 'Cleaner fill option', description: 'Washed coarse sand where cleaner fill is specified, at a higher price.', properties: ['Washed', 'Consistent'], bestFor: ['Pipe bedding'], warning: null },
   ],
 };
+
+// ── Expansion calculator material options (2026-12-25) ──────
+// Same picker UI as sand types; densityLabel overrides the lb/ft³ display
+// where the number means something else (e.g. pool filter media factor).
+const materialOption = (id, name, density, tagline, description, bestFor, extra = {}) => ({
+  id,
+  name,
+  density,
+  recommended: Boolean(extra.recommended),
+  badge: extra.badge || null,
+  tagline,
+  description,
+  properties: extra.properties || [],
+  bestFor,
+  warning: extra.warning || null,
+  densityLabel: extra.densityLabel || null,
+});
+
+sandTypesByCalculator['pool-filter-sand-calculator'] = [
+  materialOption('silica', '#20 Silica Sand', 100, 'Standard pool filter media', 'Pool-grade silica sand, 0.45–0.55 mm. The full chart charge for your tank diameter.', ['Sand filters'], { recommended: true, badge: 'STANDARD', densityLabel: '100% of chart charge' }),
+  materialOption('glass', 'Crushed Glass Media', 80, 'Finer filtration, longer life', 'Crushed glass filters finer than sand and uses about 80% of the sand weight.', ['Sand filters', 'Finer filtration'], { densityLabel: 'About 80% of sand weight' }),
+  materialOption('zeolite', 'Zeolite Media', 50, 'Lightweight alternative media', 'Zeolite uses about half the weight of sand for the same filter volume.', ['Sand filters'], { densityLabel: 'About 50% of sand weight', warning: 'Follow the media maker instructions — some zeolite products differ.' }),
+];
+
+sandTypesByCalculator['aggregate-calculator'] = [
+  materialOption('crusher_run', 'Crusher Run / Road Base', 110, 'Compacts into a firm base', 'Crushed stone with fines that locks together under compaction. Driveways and paver bases.', ['Driveway base', 'Paver base'], { recommended: true, badge: 'BEST FOR BASES', properties: ['About 1.49 tons/yd³', 'Compacts firmly'] }),
+  materialOption('stone57', '#57 Clean Crushed Stone', 100, 'Drains freely, no fines', 'Clean 3/4 inch stone for drainage, wall backfill, and concrete aggregate.', ['French drains', 'Wall backfill'], { badge: 'BEST FOR DRAINAGE', properties: ['About 1.35 tons/yd³', 'Free draining'] }),
+  materialOption('pea_gravel', 'Pea Gravel', 100, 'Rounded decorative stone', 'Small rounded stone for paths, beds, and dog runs.', ['Paths', 'Garden beds'], { properties: ['About 1.35 tons/yd³', 'Rounded'] }),
+  materialOption('river_rock', 'River Rock', 95, 'Larger rounded landscape stone', 'Rounded 1–3 inch stone for beds, borders, and dry creek beds.', ['Landscape beds', 'Dry creek beds'], { properties: ['About 1.28 tons/yd³', 'Decorative'] }),
+  materialOption('dg', 'Decomposed Granite / Screenings', 105, 'Fine compactable surface', 'Stone fines that compact into firm paths and patio surfaces.', ['Paths', 'Patios'], { properties: ['About 1.42 tons/yd³', 'Compacts'] }),
+];
+
+sandTypesByCalculator['gravel-calculator'] = [
+  materialOption('pea_gravel', 'Pea Gravel', 100, 'Paths, beds, dog runs', 'Small rounded stone, comfortable underfoot, needs edging on slopes.', ['Paths', 'Beds'], { recommended: true, properties: ['About 1.35 tons/yd³'] }),
+  materialOption('crushed_gravel', 'Crushed Gravel', 104, 'Angular, locks together', 'Angular gravel that stays put on paths and light driveways.', ['Paths', 'Light driveways'], { properties: ['About 1.40 tons/yd³'] }),
+  materialOption('river_rock', 'River Rock', 95, 'Decorative rounded stone', 'Larger rounded stone for beds and borders.', ['Beds', 'Borders'], { properties: ['About 1.28 tons/yd³'] }),
+  materialOption('marble_chips', 'Marble Chips', 100, 'Bright decorative stone', 'White marble chips for decorative beds and accents.', ['Decorative beds'], { properties: ['About 1.35 tons/yd³'] }),
+  materialOption('lava_rock', 'Lava Rock', 45, 'Lightweight porous stone', 'Very light volcanic rock for decorative beds and fire features.', ['Decorative beds'], { properties: ['About 0.61 tons/yd³', 'Lightweight'] }),
+];
+
+sandTypesByCalculator['crushed-stone-calculator'] = [
+  materialOption('stone57', '#57 Clean Stone', 100, 'Drainage and backfill', 'Clean 3/4 inch stone with no fines; water moves through it.', ['French drains', 'Wall backfill'], { recommended: true, badge: 'DRAINAGE', properties: ['About 1.35 tons/yd³'] }),
+  materialOption('stone411', '#411 Stone', 105, 'Compactable base stone', 'Crushed stone with fines for bases that must compact.', ['Bases', 'Driveways'], { properties: ['About 1.42 tons/yd³'] }),
+  materialOption('crusher_run', 'Crusher Run', 110, 'Dense graded base', 'Stone and dust that compacts into a firm, load-bearing layer.', ['Driveway base', 'Paver base'], { badge: 'BEST FOR BASES', properties: ['About 1.49 tons/yd³'] }),
+  materialOption('limestone', 'Crushed Limestone', 104, 'Base, paths, and fill', 'Crushed limestone for bases and paths where it is the local stone.', ['Bases', 'Paths'], { properties: ['About 1.40 tons/yd³'] }),
+];
+
+sandTypesByCalculator['drainage-rock-calculator'] = [
+  materialOption('stone57', '#57 Clean Stone', 100, 'Standard French drain stone', 'Clean washed 3/4 inch stone, the standard drainage aggregate.', ['French drains', 'Wall drainage'], { recommended: true, badge: 'STANDARD', properties: ['About 1.35 tons/yd³', 'No fines'] }),
+  materialOption('drainage_15', '1.5 Inch Drainage Rock', 95, 'Larger clean stone', 'Larger clean stone for high-flow drainage trenches.', ['High-flow drains'], { properties: ['About 1.28 tons/yd³', 'No fines'] }),
+  materialOption('pea_gravel', 'Pea Gravel', 100, 'Small rounded drainage stone', 'Rounded stone sometimes used in shallow drains and around pipes.', ['Pipe bedding', 'Shallow drains'], { properties: ['About 1.35 tons/yd³'] }),
+];
+
+sandTypesByCalculator['paver-base-calculator'] = [
+  materialOption('crusher_run', 'Crusher Run / Road Base', 110, 'Standard paver base', 'Dense graded stone with fines; compacts into the firm layer pavers need.', ['Paver patios', 'Driveways'], { recommended: true, badge: 'STANDARD', properties: ['About 1.49 tons/yd³'] }),
+  materialOption('stone411', '#411 Stone', 105, 'Compactable base alternative', 'Crushed stone with fines, sold as base in some regions.', ['Paver base'], { properties: ['About 1.42 tons/yd³'] }),
+  materialOption('recycled_concrete', 'Recycled Concrete Base', 100, 'Crushed recycled aggregate', 'Recycled concrete aggregate for base work where local code allows it.', ['Paver base', 'Fill'], { properties: ['About 1.35 tons/yd³'], warning: 'Confirm local acceptance for structural base use.' }),
+];
+
+sandTypesByCalculator['dirt-calculator'] = [
+  materialOption('general_fill', 'General Fill Dirt', 90, 'Typical loose fill', 'Unscreened to lightly screened fill for raising and grading.', ['Grading', 'Backfill'], { recommended: true, properties: ['About 1.22 tons/yd³ loose'] }),
+  materialOption('sandy_fill', 'Sandy Fill', 100, 'Compacts with less shrink', 'Sandy or gravelly fill; plan about 15% compaction.', ['Grading', 'Under slabs'], { properties: ['About 1.35 tons/yd³ loose'] }),
+  materialOption('clay_fill', 'Clay-Heavy Fill', 105, 'Shrinks the most', 'Clay-heavy fill; plan 25–30% compaction and avoid it under slabs.', ['Bulk raising'], { properties: ['About 1.42 tons/yd³ loose'], warning: 'Clay fill moves with moisture — keep it away from foundations and slabs.' }),
+  materialOption('screened_fill', 'Screened Fill', 85, 'Cleaner, more consistent', 'Screened fill with rocks and debris removed.', ['Finish grading'], { properties: ['About 1.15 tons/yd³ loose'] }),
+];
+
+sandTypesByCalculator['topsoil-calculator'] = [
+  materialOption('moist_topsoil', 'Moist Screened Topsoil', 81, 'Typical delivery condition', 'Screened topsoil as usually delivered, about 2,200 lb per cubic yard.', ['Lawns', 'Beds'], { recommended: true, badge: 'TYPICAL', properties: ['About 1.10 tons/yd³'] }),
+  materialOption('dry_topsoil', 'Dry Screened Topsoil', 74, 'Lightest condition', 'Dry screened topsoil, about 2,000 lb per cubic yard.', ['Lawns', 'Beds'], { properties: ['About 1.00 tons/yd³'] }),
+  materialOption('wet_topsoil', 'Wet Topsoil', 100, 'After rain — heaviest', 'Wet topsoil can reach about 2,700 lb per cubic yard. Watch truck payload.', ['Weight checks'], { properties: ['About 1.35 tons/yd³'], warning: 'Part of the scale weight is water.' }),
+  materialOption('garden_blend', 'Garden Soil Blend', 67, 'Topsoil with compost', 'Lighter blend for raised beds and planting areas.', ['Raised beds', 'Gardens'], { properties: ['About 0.90 tons/yd³'] }),
+];
+
+sandTypesByCalculator['mulch-calculator'] = [
+  materialOption('hardwood_mulch', 'Shredded Hardwood Mulch', 24, 'Standard landscape mulch', 'Shredded hardwood, about 650 lb per cubic yard dry.', ['Beds', 'Trees'], { recommended: true, properties: ['About 0.32 tons/yd³'] }),
+  materialOption('cedar_mulch', 'Cedar Mulch', 20, 'Slower to decay', 'Cedar mulch resists decay and insects longer than hardwood.', ['Beds', 'Trees'], { properties: ['About 0.27 tons/yd³'] }),
+  materialOption('pine_bark', 'Pine Bark Mulch', 17, 'Light, long-lasting nuggets', 'Pine bark nuggets; light and durable, can float in heavy rain.', ['Beds', 'Slopes with care'], { properties: ['About 0.23 tons/yd³'] }),
+  materialOption('cypress_mulch', 'Cypress Mulch', 15, 'Lightest wood mulch', 'Cypress mulch, very light per cubic yard.', ['Beds'], { properties: ['About 0.20 tons/yd³'] }),
+  materialOption('rubber_mulch', 'Rubber Mulch', 28, 'Does not decompose', 'Shredded rubber mulch for playgrounds and low-maintenance areas.', ['Playgrounds'], { properties: ['About 0.38 tons/yd³'], warning: 'Does not improve soil and can get hot in sun.' }),
+];
+
+sandTypesByCalculator['mortar-sand-calculator'] = [
+  materialOption('mason_sand', 'Masonry / Mortar Sand', DENSITIES.mason_sand, 'Standard mortar sand', 'Washed, graded sand made for mortar workability and bond.', ['Brickwork', 'Blockwork'], { recommended: true, badge: 'STANDARD', properties: ['100 lb/ft³'] }),
+  materialOption('sharp_sand', 'Sharp Sand', DENSITIES.sharp_sand, 'Coarser, harsher mix', 'Angular sand; stronger but less workable in mortar joints.', ['Structural mortar'], { properties: ['108 lb/ft³'], warning: 'Check the specified mortar sand grading for your wall.' }),
+];
+
+sandTypesByCalculator['cement-calculator'] = [
+  materialOption('concrete_mix', 'Concrete Mix', 154, 'Cement + sand + gravel', 'Dry ingredients occupy about 1.54 times the finished concrete volume.', ['Slabs', 'Footings'], { recommended: true, densityLabel: 'Dry-volume factor 1.54' }),
+  materialOption('mortar_mix', 'Mortar / Render Mix', 125, 'Cement + sand, no gravel', 'Enter gravel parts as 0. Dry materials factor about 1.25.', ['Mortar', 'Render'], { densityLabel: 'Dry-volume factor 1.25' }),
+];

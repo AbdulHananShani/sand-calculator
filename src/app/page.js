@@ -7,6 +7,7 @@
 
 import HeroSection from '@/components/HeroSection';
 import CalculatorGrid from '@/components/CalculatorGrid';
+import CategoryGrid from '@/components/CategoryGrid';
 import Link from 'next/link';
 import { getBlogSummaries, formatDate } from '@/lib/blogUtils';
 import { calculators } from '@/data/calculators';
@@ -43,10 +44,25 @@ export default async function HomePage() {
       {/* ── Section 1: Hero ──────────────────────────────── */}
       <HeroSection />
 
-      {/* ── Section 2: Calculator Grid ───────────────────── */}
+      {/* ── Section 2: Categories + popular tools ─────────── */}
+      <CategoryGrid
+        title="Calculators by Category"
+        subtitle="Sand is where we started. The same yards, tons, and bags math now covers aggregate, stone, soil, cement, and lawn materials."
+      />
       <CalculatorGrid
-        title="All Sand Calculators"
-        subtitle="Specialist calculators for pavers, aquariums, pools, sandboxes, artificial grass, brickwork, circles, cement, and concrete."
+        title="Popular Calculators"
+        subtitle="Start with the tools people use most, or browse a category above for the full list."
+        items={calculators.filter((calc) => [
+          'aggregate-calculator',
+          'pool-filter-sand-calculator',
+          'topsoil-calculator',
+          'cement-calculator',
+          'lawn-seed-calculator',
+          'polymeric-sand-calculator',
+          'leveling-sand-calculator',
+          'sand-calculator-for-sandbox',
+        ].includes(calc.slug))}
+        compact
       />
 
       {/* ── Section 3: Blog Preview ──────────────────────── */}
@@ -150,7 +166,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="flex flex-col gap-2">
               <span className="text-4xl font-black text-gradient">{calculators.length}</span>
-              <span className="text-gray-400 text-sm">Sand Calculators</span>
+              <span className="text-gray-400 text-sm">Material Calculators</span>
             </div>
             <div className="flex flex-col gap-2">
               <span className="text-4xl font-black text-gradient">Free</span>

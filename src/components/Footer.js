@@ -9,25 +9,25 @@
 import Link from 'next/link';
 import { Mail, Globe } from 'lucide-react';
 
-// ── Footer Calculator Links ──────────────────────────────────
+// ── Footer category + popular calculator links ─────────────
+const categoryLinks = [
+  { href: '/categories/sand-calculators', label: 'Sand Calculators' },
+  { href: '/categories/aggregate-and-stone-calculators', label: 'Aggregate & Stone' },
+  { href: '/categories/soil-and-landscaping-calculators', label: 'Soil & Landscaping' },
+  { href: '/categories/cement-and-masonry-calculators', label: 'Cement & Masonry' },
+  { href: '/categories/lawn-calculators', label: 'Lawn Calculators' },
+  { href: '/calculators', label: 'All Calculators' },
+];
+
 const calculatorLinks = [
-  { href: '/calculators/sand-calculator-for-yards',              label: 'Sand for Yards' },
-  { href: '/calculators/sand-calculator-for-pavers',             label: 'Sand for Pavers' },
-  { href: '/calculators/sand-calculator-for-aquarium',           label: 'Sand for Aquarium' },
-  { href: '/calculators/sand-calculator-for-pool',               label: 'Sand for Pool' },
-  { href: '/calculators/sand-calculator-for-sandbox',            label: 'Sand for Sandbox' },
-  { href: '/calculators/sand-calculator-for-artificial-grass',   label: 'Sand for Artificial Grass' },
-  { href: '/calculators/sand-calculator-for-brickwork',          label: 'Sand for Brickwork' },
-  { href: '/calculators/sand-calculator-for-circles',            label: 'Sand for Circles' },
-  { href: '/calculators/sand-calculator-for-mixing-with-cement', label: 'Sand for Cement' },
-  { href: '/calculators/sand-calculator-for-concrete',           label: 'Sand for Concrete' },
-  { href: '/calculators/polymeric-sand-calculator',              label: 'Polymeric Sand' },
-  { href: '/calculators/sand-weight-calculator',                 label: 'Sand Weight' },
-  { href: '/calculators/leveling-sand-calculator',               label: 'Leveling Sand' },
-  { href: '/calculators/arena-sand-calculator',                  label: 'Arena Sand' },
-  { href: '/calculators/sharp-sand-calculator',                  label: 'Sharp Sand' },
-  { href: '/calculators/stabilized-sand-calculator',             label: 'Stabilized Sand' },
-  { href: '/calculators/fill-sand-calculator',                   label: 'Fill Sand' },
+  { href: '/calculators/aggregate-calculator', label: 'Aggregate Calculator' },
+  { href: '/calculators/pool-filter-sand-calculator', label: 'Pool Filter Sand' },
+  { href: '/calculators/topsoil-calculator', label: 'Topsoil Calculator' },
+  { href: '/calculators/cement-calculator', label: 'Cement Calculator' },
+  { href: '/calculators/lawn-seed-calculator', label: 'Lawn Seed Calculator' },
+  { href: '/calculators/polymeric-sand-calculator', label: 'Polymeric Sand' },
+  { href: '/calculators/sand-weight-calculator', label: 'Sand Weight' },
+  { href: '/calculators/leveling-sand-calculator', label: 'Leveling Sand' },
 ];
 
 const quickLinks = [
@@ -70,8 +70,8 @@ export default function Footer() {
 
             {/* Brand description */}
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
-              Free sand calculators for construction, landscaping, aquariums,
-              pools, and more — in cubic yards, US tons, and 50 lb bags.
+              Free material calculators for sand, aggregate, stone, soil,
+              cement, and lawn projects — in cubic yards, US tons, and bags.
             </p>
 
             {/* Contact info */}
@@ -119,13 +119,13 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* ── Column 3: Calculators (first 5) ─────────── */}
+          {/* ── Column 3: Categories ────────────────────── */}
           <div>
             <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">
-              Calculators
+              Categories
             </h3>
             <ul className="flex flex-col gap-2">
-              {calculatorLinks.slice(0, 9).map((link) => (
+              {categoryLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -138,13 +138,13 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* ── Column 4: Calculators (last 5) ──────────── */}
+          {/* ── Column 4: Popular calculators ───────────── */}
           <div>
             <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">
-              More Calculators
+              Popular Calculators
             </h3>
             <ul className="flex flex-col gap-2">
-              {calculatorLinks.slice(9).map((link) => (
+              {calculatorLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

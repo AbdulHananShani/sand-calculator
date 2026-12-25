@@ -14,9 +14,9 @@ import { calculators } from '@/data/calculators';
 // Props:
 //   title    — section heading text (optional)
 //   subtitle — section subheading text (optional)
-export default function CalculatorGrid({ title, subtitle }) {
+export default function CalculatorGrid({ title, subtitle, items = calculators, compact = false }) {
   return (
-    <section className="py-16 md:py-24">
+    <section className={compact ? "py-8 md:py-10" : "py-16 md:py-24"}>
       <div className="section-wrapper">
 
         {/* ── Section Header ───────────────────────────── */}
@@ -47,7 +47,7 @@ export default function CalculatorGrid({ title, subtitle }) {
 
         {/* ── Calculator Cards Grid ────────────────────── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {calculators.map((calculator, index) => (
+          {items.map((calculator, index) => (
             <CalculatorCard
               key={calculator.slug}
               calculator={calculator}

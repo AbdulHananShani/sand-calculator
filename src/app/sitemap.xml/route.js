@@ -5,7 +5,7 @@
 // PLACEMENT: src/app/sitemap.xml/route.js (REPLACE)
 // ============================================================
 
-import { calculators } from '@/data/calculators';
+import { calculators, categories } from '@/data/calculators';
 import { getBlogSummaries } from '@/lib/blogUtils';
 
 export async function GET() {
@@ -23,6 +23,13 @@ export async function GET() {
     { url: '/terms',       priority: '0.4', changefreq: 'monthly' },
     { url: '/embed',       priority: '0.6', changefreq: 'monthly' },
   ];
+
+  // ── Category pages ────────────────────────────────────────
+  const categoryPages = categories.map((category) => ({
+    url:        `/categories/${category.slug}`,
+    priority:   '0.85',
+    changefreq: 'weekly',
+  }));
 
   // ── Calculator pages ──────────────────────────────────────
   const calculatorPages = calculators.map((calc) => ({
@@ -43,7 +50,7 @@ export async function GET() {
     : [];
 
   // ── Combine all pages ─────────────────────────────────────
-  const allPages = [...staticPages, ...calculatorPages, ...blogPages];
+  const allPages = [...staticPages, ...categoryPages, ...calculatorPages, ...blogPages];
 
   // ── Generate XML ──────────────────────────────────────────
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -22,6 +22,12 @@ import {
   Circle,
   FlaskConical,
   HardHat,
+  Mountain,
+  Shovel,
+  Sprout,
+  Leaf,
+  Droplets,
+  Flower2,
 } from 'lucide-react';
 
 // ── Icon Map ─────────────────────────────────────────────────
@@ -37,6 +43,12 @@ const iconMap = {
   Circle,
   FlaskConical,
   HardHat,
+  Mountain,
+  Shovel,
+  Sprout,
+  Leaf,
+  Droplets,
+  Flower2,
 };
 
 // ── Color Map ─────────────────────────────────────────────────
