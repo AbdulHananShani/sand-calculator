@@ -9,16 +9,7 @@
 import Link from 'next/link';
 import { Mail, Globe } from 'lucide-react';
 
-// ── Footer category + popular calculator links ─────────────
-const categoryLinks = [
-  { href: '/categories/sand-calculators', label: 'Sand Calculators' },
-  { href: '/categories/aggregate-and-stone-calculators', label: 'Aggregate & Stone' },
-  { href: '/categories/soil-and-landscaping-calculators', label: 'Soil & Landscaping' },
-  { href: '/categories/cement-and-masonry-calculators', label: 'Cement & Masonry' },
-  { href: '/categories/lawn-calculators', label: 'Lawn Calculators' },
-  { href: '/calculators', label: 'All Calculators' },
-];
-
+// ── Footer popular calculator links ────────────────────────
 const calculatorLinks = [
   { href: '/calculators/aggregate-calculator', label: 'Aggregate Calculator' },
   { href: '/calculators/pool-filter-sand-calculator', label: 'Pool Filter Sand' },
@@ -50,7 +41,7 @@ export default function Footer() {
 
       {/* ── Main Footer Grid ─────────────────────────────── */}
       <div className="section-wrapper py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
 
           {/* ── Column 1: Brand & Description ───────────── */}
           <div className="lg:col-span-1">
@@ -119,26 +110,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* ── Column 3: Categories ────────────────────── */}
-          <div>
-            <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">
-              Categories
-            </h3>
-            <ul className="flex flex-col gap-2">
-              {categoryLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-gray-400 hover:text-primary-400 text-sm transition-colors duration-200"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* ── Column 4: Popular calculators ───────────── */}
+          {/* ── Column 3: Popular calculators ───────────── */}
           <div>
             <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">
               Popular Calculators
