@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="How much sand for 100 square feet: 0.31 cubic yards at 1 inch deep, 0.62 cubic yards and about 0.83 US tons at 2 inches, 1.23 cubic yards at 4 inches">
+  <rect width="1200" height="630" fill="#FAF6EF"/>
+  <circle cx="1050" cy="60" r="220" fill="#F3E3C2"/>
+  <circle cx="80" cy="590" r="180" fill="#D9EDE8"/>
+  <text x="70" y="100" font-family="Arial, sans-serif" font-size="50" font-weight="800" fill="#201A15">Sand for 100 Square Feet</text>
+  <text x="72" y="150" font-family="Arial, sans-serif" font-size="30" fill="#57534E">Cubic yards, tons and 50 lb bags by depth</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="70" y="205" width="330" height="230" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="235" y="300" text-anchor="middle" font-size="58" font-weight="800" fill="#0F766E">0.31 yd&#179;</text>
+    <text x="235" y="360" text-anchor="middle" font-size="28" fill="#57534E">1 inch deep &#183; 17 bags</text>
+    <rect x="435" y="205" width="330" height="230" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="600" y="300" text-anchor="middle" font-size="58" font-weight="800" fill="#B45309">0.62 yd&#179;</text>
+    <text x="600" y="360" text-anchor="middle" font-size="28" fill="#57534E">2 inches &#183; 0.83 tons &#183; 34 bags</text>
+    <rect x="800" y="205" width="330" height="230" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="965" y="300" text-anchor="middle" font-size="58" font-weight="800" fill="#0F766E">1.23 yd&#179;</text>
+    <text x="965" y="360" text-anchor="middle" font-size="28" fill="#57534E">4 inches deep &#183; 67 bags</text>
+  </g>
+  <text x="70" y="540" font-family="Arial, sans-serif" font-size="30" fill="#57534E">Formula: square feet &#215; depth in inches &#247; 324 = cubic yards</text>
+</svg>
