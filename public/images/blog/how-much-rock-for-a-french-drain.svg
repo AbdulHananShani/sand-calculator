@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="How much rock for a French drain: a 50 ft trench 12 inches wide and 18 inches deep needs about 2.9 cubic yards or 3.9 US tons of #57 stone">
+  <rect width="1200" height="630" fill="#FAF6EF"/>
+  <circle cx="1050" cy="60" r="220" fill="#F3E3C2"/>
+  <circle cx="80" cy="590" r="180" fill="#D9EDE8"/>
+  <text x="70" y="95" font-family="Arial, sans-serif" font-size="50" font-weight="800" fill="#201A15">French Drain Rock</text>
+  <text x="72" y="143" font-family="Arial, sans-serif" font-size="29" fill="#57534E">50 ft trench, 12 in wide, 18 in deep, 4 in pipe</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="70" y="190" width="520" height="300" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <rect x="215" y="225" width="230" height="225" fill="#E7DCC8"/>
+    <rect x="235" y="225" width="190" height="225" fill="#D9EDE8"/>
+    <g fill="#B45309" opacity="0.75">
+      <circle cx="265" cy="260" r="14"/><circle cx="310" cy="250" r="12"/><circle cx="355" cy="262" r="14"/><circle cx="398" cy="252" r="11"/>
+      <circle cx="280" cy="300" r="12"/><circle cx="330" cy="305" r="14"/><circle cx="385" cy="298" r="12"/>
+      <circle cx="262" cy="345" r="13"/><circle cx="315" cy="340" r="11"/><circle cx="368" cy="348" r="13"/><circle cx="405" cy="338" r="10"/>
+      <circle cx="285" cy="425" r="12"/><circle cx="340" cy="430" r="13"/><circle cx="392" cy="422" r="11"/>
+    </g>
+    <circle cx="330" cy="385" r="42" fill="#0F766E"/>
+    <circle cx="330" cy="385" r="30" fill="#FAF6EF"/>
+    <text x="330" y="393" text-anchor="middle" font-size="21" font-weight="700" fill="#0F766E">4 in pipe</text>
+    <text x="330" y="478" text-anchor="middle" font-size="23" fill="#57534E">fabric-wrapped #57 stone, 18 in deep</text>
+    <rect x="630" y="190" width="500" height="140" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="880" y="262" text-anchor="middle" font-size="56" font-weight="800" fill="#0F766E">2.9 yd&#179;</text>
+    <text x="880" y="305" text-anchor="middle" font-size="26" fill="#57534E">clean #57 stone, 10% waste included</text>
+    <rect x="630" y="350" width="500" height="140" rx="24" fill="#FFFFFF" stroke="#E7DCC8" stroke-width="3"/>
+    <text x="880" y="422" text-anchor="middle" font-size="56" font-weight="800" fill="#B45309">3.9 tons</text>
+    <text x="880" y="465" text-anchor="middle" font-size="26" fill="#57534E">US tons at 1.35 tons per cubic yard</text>
+    <text x="70" y="552" font-size="27" fill="#201A15">Stone = (trench volume &#8722; pipe volume) &#215; 1.10 &#247; 27</text>
+    <text x="70" y="592" font-size="24" fill="#57534E">Plus about 200 sq ft of filter fabric. Clean washed stone only &#8212; no crusher run.</text>
+  </g>
+</svg>
