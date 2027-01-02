@@ -53,13 +53,13 @@ export default async function HomePage() {
         title="Popular Calculators"
         subtitle="Start with the tools people use most, or browse a category above for the full list."
         items={calculators.filter((calc) => [
+          'gravel-calculator',
           'aggregate-calculator',
           'pool-filter-sand-calculator',
           'topsoil-calculator',
           'cement-calculator',
           'lawn-seed-calculator',
           'polymeric-sand-calculator',
-          'leveling-sand-calculator',
           'sand-calculator-for-sandbox',
         ].includes(calc.slug))}
         compact
